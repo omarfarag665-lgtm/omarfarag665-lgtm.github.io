@@ -176,9 +176,43 @@
   footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);font-size:13.5px}
   .frow{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
+  /* projects */
+  .prgrid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .prcard{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:9px}
+  .prcard h3{margin:0;font-size:18px;letter-spacing:-.01em;line-height:1.3;font-weight:640}
+  .prcard p{margin:0;color:var(--muted);font-size:15px}
+  .prtag{align-self:flex-start;font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--accent);background:var(--soft);border-radius:999px;padding:4px 10px;font-weight:650}
+  .prtag.soft{color:var(--gold);background:var(--gold-soft)}
+  .prcard .btn{margin-top:auto;align-self:flex-start;padding:9px 16px;font-size:14px}
+
+  /* contact form */
+  .fcard{display:flex;flex-direction:column}
+  .form{display:grid;gap:14px}
+  .field{display:grid;gap:6px}
+  .field label{font-size:13.5px;color:var(--muted)}
+  .field input,.field textarea{font:inherit;font-size:15.5px;padding:11px 13px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);width:100%}
+  .field textarea{min-height:104px;resize:vertical}
+  .field input:focus,.field textarea:focus{outline:none;border-color:var(--accent-2);box-shadow:0 0 0 3px rgba(15,122,109,.14)}
+  .form button{font:inherit;font-size:16px;font-weight:600;border:0;border-radius:12px;padding:13px 18px;background:var(--accent);color:#fff;cursor:pointer;transition:background .12s ease}
+  .form button:hover{background:var(--accent-2)}
+  .form button[disabled]{opacity:.65;cursor:progress}
+  .hp{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+  .formnote{margin:0;font-size:13.5px;color:var(--muted);line-height:1.5}
+  .formnote a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(11,91,82,.3)}
+  .err{display:none;margin:0;font-size:14px;color:#8a2b1e;line-height:1.5}
+  .err a{color:#8a2b1e}
+  .fcard.err-on .err{display:block}
+  .done{display:none}
+  .done h3{margin:0 0 8px;font-size:19px;font-weight:640}
+  .done p{margin:0;color:var(--muted);font-size:15px}
+  .fcard.ok .form{display:none}
+  .fcard.ok .done{display:block}
+  .clinks{display:grid;grid-template-columns:1fr 1fr;gap:0 34px;margin-top:22px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px 26px;box-shadow:var(--shadow)}
+  .clinks .crow:nth-last-child(-n+2){border-bottom:0;padding-bottom:0}
+
   @media (max-width:960px){
     .hero-grid,.about,.cgrid,.honest{grid-template-columns:1fr;gap:34px}
-    .port,.grid-4{grid-template-columns:1fr}
+    .port,.grid-4,.prgrid,.clinks{grid-template-columns:1fr}
     .steps{grid-template-columns:1fr}
     .nav-links a:not(.langbtn){display:none}
     .hero{padding:40px 0 24px}
@@ -205,6 +239,7 @@
     <nav class="nav-links">
       <a href="#services"><span class="en">Services</span><span class="ar">الخدمات</span></a>
       <a href="#work"><span class="en">Samples</span><span class="ar">نماذج العمل</span></a>
+      <a href="#projects"><span class="en">Projects</span><span class="ar">المشاريع</span></a>
       <a href="#how"><span class="en">How I work</span><span class="ar">طريقة العمل</span></a>
       <a href="#contact"><span class="en">Contact</span><span class="ar">تواصل</span></a>
       <button class="langbtn" id="langBtn" type="button" aria-label="Switch language">
@@ -415,6 +450,58 @@
   </div>
 </section>
 
+<section id="projects">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker"><span class="en">Projects</span><span class="ar">المشاريع</span></p>
+      <h2 class="en">Four things I've built.</h2>
+      <h2 class="ar">أربعة أعمال بنيتها.</h2>
+      <p class="en">Two public dashboards, a compliance reference, and a prototype. Ask for either dashboard PDF; the other two are described here.</p>
+      <p class="ar">لوحتان عامتان، ومرجع امتثال، ونموذج أولي. اطلب ملف PDF لأي من اللوحتين، والآخران موصوفان هنا.</p>
+    </div>
+
+    <div class="prgrid">
+      <article class="prcard">
+        <span class="prtag"><span class="en">Dashboard</span><span class="ar">لوحة</span></span>
+        <h3 class="en">Attrition and retention dashboard</h3>
+        <h3 class="ar">لوحة الدوران والاستبقاء</h3>
+        <p class="en">Where people leave, how early, and what it costs. One page built on the public IBM HR dataset of 1,470 employees, with a rebuild guide so your team can maintain it.</p>
+        <p class="ar">من يخرج ومتى وكم يكلف ذلك. صفحة واحدة مبنية على مجموعة بيانات IBM العامة لـ ١٬٤٧٠ موظفًا، مع دليل لإعادة بنائها ليحدّثها فريقك بنفسه.</p>
+        <a class="btn ghost" href="mailto:omarfarag665@gmail.com?subject=Attrition%20sample%20PDF">
+          <span class="en">Ask for the PDF</span><span class="ar">اطلب ملف PDF</span>
+        </a>
+      </article>
+
+      <article class="prcard">
+        <span class="prtag"><span class="en">Dashboard</span><span class="ar">لوحة</span></span>
+        <h3 class="en">Recruitment funnel and time to hire</h3>
+        <h3 class="ar">قناة التوظيف وزمن التوظيف</h3>
+        <p class="en">Conversion at every stage, by source and by role, and where candidates drop out. Built on a synthetic ATS export of 500 applicants.</p>
+        <p class="ar">التحويل في كل مرحلة، حسب المصدر والوظيفة، وأين يُفقد المرشحون. مبنية على تصدير اصطناعي لنظام توظيف فيه ٥٠٠ متقدم.</p>
+        <a class="btn ghost" href="mailto:omarfarag665@gmail.com?subject=Recruitment%20funnel%20sample%20PDF">
+          <span class="en">Ask for the PDF</span><span class="ar">اطلب ملف PDF</span>
+        </a>
+      </article>
+
+      <article class="prcard">
+        <span class="prtag soft"><span class="en">Reference</span><span class="ar">مرجع</span></span>
+        <h3 class="en">HR compliance reference</h3>
+        <h3 class="ar">مرجع الامتثال للموارد البشرية</h3>
+        <p class="en">The Egyptian labour law and social insurance rules gathered into one reference, so an HR question has an answer you can point to instead of a guess.</p>
+        <p class="ar">قواعد قانون العمل والتأمينات الاجتماعية المصرية مجموعة في مرجع واحد، ليكون لكل سؤال موارد بشرية إجابة يمكن الرجوع إليها بدلًا من التخمين.</p>
+      </article>
+
+      <article class="prcard">
+        <span class="prtag soft"><span class="en">Prototype</span><span class="ar">نموذج أولي</span></span>
+        <h3 class="en">HR platform prototype</h3>
+        <h3 class="ar">نموذج أولي لمنصة موارد بشرية</h3>
+        <p class="en">A landing page for an HR platform idea, written and designed to test how the product would be explained. A design exercise, not a working product.</p>
+        <p class="ar">صفحة هبوط لفكرة منصة موارد بشرية، مكتوبة ومصممة لاختبار طريقة شرح المنتج. تجربة تصميم، وليست منتجًا يعمل.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
 <section id="how">
   <div class="wrap">
     <div class="sec-head">
@@ -505,7 +592,45 @@
       <p class="ar" style="color:var(--muted);margin:0">أستقبل أعمالًا جديدة الآن. بتوقيت القاهرة (GMT+2).</p>
     </div>
 
-    <div class="cbox">
+    <div class="cbox fcard" id="contactCard">
+      <form class="form" id="contactForm" action="https://formspree.io/f/xbgyzblz" method="POST">
+        <div class="field">
+          <label for="cf-name"><span class="en">Your name</span><span class="ar">اسمك</span></label>
+          <input id="cf-name" name="name" type="text" autocomplete="name" required>
+        </div>
+        <div class="field">
+          <label for="cf-email"><span class="en">Email</span><span class="ar">البريد الإلكتروني</span></label>
+          <input id="cf-email" name="email" type="email" autocomplete="email" required>
+        </div>
+        <div class="field">
+          <label for="cf-message"><span class="en">What do you need?</span><span class="ar">ما الذي تحتاجه؟</span></label>
+          <textarea id="cf-message" name="message" rows="4" required></textarea>
+        </div>
+        <div class="hp" aria-hidden="true">
+          <label for="cf-gotcha">Leave this field empty</label>
+          <input id="cf-gotcha" type="text" name="_gotcha" tabindex="-1" autocomplete="off">
+        </div>
+        <input type="hidden" name="_subject" value="New enquiry from the Omar Farag site">
+        <button type="submit"><span class="en">Send</span><span class="ar">إرسال</span></button>
+        <p class="err">
+          <span class="en">That didn't go through. Please email <a href="mailto:omarfarag665@gmail.com">omarfarag665@gmail.com</a> instead.</span>
+          <span class="ar">لم تصل الرسالة. أرسل بريدًا إلى <a href="mailto:omarfarag665@gmail.com">omarfarag665@gmail.com</a> بدلًا من ذلك.</span>
+        </p>
+        <p class="formnote">
+          <span class="en">Or write to <a href="mailto:omarfarag665@gmail.com">omarfarag665@gmail.com</a> directly. No tracking, no mailing list.</span>
+          <span class="ar">أو اكتب إلى <a href="mailto:omarfarag665@gmail.com">omarfarag665@gmail.com</a> مباشرة. لا تتبّع ولا قائمة بريدية.</span>
+        </p>
+      </form>
+      <div class="done" role="status" aria-live="polite">
+        <h3 class="en">Thank you, it's on its way.</h3>
+        <h3 class="ar">شكرًا لك، وصلت رسالتك.</h3>
+        <p class="en">I read every message and reply within one working day.</p>
+        <p class="ar">أقرأ كل رسالة وأرد خلال يوم عمل واحد.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap clinks">
       <a class="crow" href="mailto:omarfarag665@gmail.com">
         <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg></span>
         <span><b>omarfarag665@gmail.com</b><small><span class="en">Email · best for files</span><span class="ar">بريد إلكتروني · الأفضل للملفات</span></small></span>
@@ -526,7 +651,6 @@
         <span><b>Khamsat</b><small><span class="en">Arabic-language services</span><span class="ar">خدمات بالعربية</span></small></span>
         <span class="arrow">↗</span>
       </a>
-    </div>
   </div>
 </section>
 </main>
@@ -534,8 +658,8 @@
 <footer>
   <div class="wrap frow">
     <span>© 2026 Omar Farag · <span class="en">Cairo, Egypt</span><span class="ar">القاهرة، مصر</span></span>
-    <span class="en">No tracking, no cookies, no external files on this page.</span>
-    <span class="ar">لا تتبّع ولا كوكيز ولا ملفات خارجية في هذه الصفحة.</span>
+    <span class="en">No tracking and no cookies. The form goes straight to my inbox.</span>
+    <span class="ar">لا تتبّع ولا كوكيز. النموذج يصل مباشرة إلى بريدي.</span>
   </div>
 </footer>
 
@@ -550,6 +674,34 @@
     h.dir  = toAr ? 'rtl' : 'ltr';
     l.textContent = toAr ? 'English' : 'العربية';
     document.title = toAr ? tAr : tEn;
+  });
+})();
+</script>
+<script>
+(function(){
+  var f = document.getElementById('contactForm'), card = document.getElementById('contactCard');
+  if (!f || !card) return;
+  f.addEventListener('submit', function(e){
+    e.preventDefault();
+    var hp = f.querySelector('[name="_gotcha"]');
+    if (hp && hp.value) return;
+    var btn = f.querySelector('button[type="submit"]');
+    var label = btn.innerHTML;
+    btn.disabled = true;
+    card.classList.remove('err-on');
+    fetch(f.action, { method: 'POST', body: new FormData(f), headers: { 'Accept': 'application/json' } })
+      .then(function(r){ return r.json().then(function(d){ return { ok: r.ok, body: d }; }, function(){ return { ok: r.ok, body: {} }; }); })
+      .then(function(res){
+        if (res.ok && res.body && res.body.ok === true){
+          card.classList.add('ok');
+          card.scrollIntoView({ block: 'center', behavior: 'smooth' });
+        } else { throw new Error('rejected'); }
+      })
+      .catch(function(){
+        card.classList.add('err-on');
+        btn.disabled = false;
+        btn.innerHTML = label;
+      });
   });
 })();
 </script>

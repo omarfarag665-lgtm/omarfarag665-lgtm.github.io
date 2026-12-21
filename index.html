@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Omar Farag — HR analytics and reporting</title>
+<meta name="description" content="Omar Farag, HR business partner in Cairo. One-page HR dashboards, recruitment and time-to-hire analytics, payroll and attendance reporting, HR data cleanup. Power BI or Excel, Arabic or English.">
+<style>
+  :root{
+    --ink:#0e1116; --muted:#5b6472; --line:#e5e2db; --bg:#fbfaf7; --card:#ffffff;
+    --accent:#0b5b52; --accent-2:#0f7a6d; --soft:#eaf1ef; --gold:#a9702a; --gold-soft:#f7efe3;
+    --shadow:0 1px 2px rgba(14,17,22,.04), 0 12px 32px -12px rgba(14,17,22,.14);
+    --radius:18px; --max:1120px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;
+    font-size:17px; line-height:1.6; -webkit-font-smoothing:antialiased;
+  }
+  html[lang="ar"] body{
+    font-family:"Noto Naskh Arabic","Segoe UI","Tahoma","Geeza Pro","Times New Roman",serif;
+    font-size:17.5px; line-height:1.85;
+  }
+  img,svg{max-width:100%;display:block}
+  a{color:inherit}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+  .en,.ar{display:inline}
+  html[lang="en"] .ar{display:none}
+  html[lang="ar"] .en{display:none}
+  p.en,p.ar,div.en,div.ar,ul.en,ul.ar,h1.en,h1.ar,h2.en,h2.ar,h3.en,h3.ar{display:block}
+  html[lang="en"] p.ar,html[lang="en"] div.ar,html[lang="en"] ul.ar,html[lang="en"] h1.ar,html[lang="en"] h2.ar,html[lang="en"] h3.ar{display:none}
+  html[lang="ar"] p.en,html[lang="ar"] div.en,html[lang="ar"] ul.en,html[lang="ar"] h1.en,html[lang="ar"] h2.en,html[lang="ar"] h3.en{display:none}
+
+  /* nav */
+  header.nav{position:sticky;top:0;z-index:20;background:rgba(251,250,247,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav-in{display:flex;align-items:center;gap:18px;height:66px}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:650;letter-spacing:-.01em}
+  .mark{width:34px;height:34px;border-radius:10px;background:var(--accent);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:700;letter-spacing:.02em}
+  .brand small{display:block;font-weight:450;color:var(--muted);font-size:12.5px;line-height:1.2;letter-spacing:0}
+  .nav-links{display:flex;gap:22px;margin-inline-start:auto;align-items:center}
+  .nav-links a{text-decoration:none;color:var(--muted);font-size:14.5px}
+  .nav-links a:hover{color:var(--ink)}
+  .langbtn{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:7px 14px;font:inherit;font-size:14px;cursor:pointer;display:inline-flex;gap:7px;align-items:center}
+  .langbtn:hover{border-color:#cfcbc1}
+  .langbtn svg{width:14px;height:14px;opacity:.6}
+
+  /* hero */
+  .hero{position:relative;overflow:hidden;padding:64px 0 40px}
+  .hero::before{content:"";position:absolute;inset:-30% 30% auto -10%;height:620px;
+    background:radial-gradient(60% 60% at 30% 20%,rgba(15,122,109,.12),transparent 70%),radial-gradient(50% 50% at 80% 0%,rgba(169,112,42,.10),transparent 70%);
+    pointer-events:none}
+  .hero-grid{position:relative;display:grid;grid-template-columns:1.04fr .96fr;gap:56px;align-items:center}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 13px;font-size:13px;color:var(--muted);margin:0 0 20px}
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--accent-2);box-shadow:0 0 0 3px rgba(15,122,109,.15)}
+  h1{font-size:clamp(30px,4.3vw,50px);line-height:1.08;letter-spacing:-.025em;margin:0 0 18px;font-weight:680}
+  html[lang="ar"] h1{line-height:1.28;letter-spacing:0}
+  h1 em{font-style:normal;color:var(--accent)}
+  .lede{font-size:18.5px;color:#39414c;margin:0 0 26px;max-width:52ch}
+  html[lang="ar"] .lede{font-size:18px}
+  .cta{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:20px}
+  .btn{display:inline-flex;align-items:center;gap:9px;text-decoration:none;border-radius:11px;padding:12px 20px;font-size:15.5px;font-weight:560;border:1px solid transparent;transition:transform .12s ease, box-shadow .12s ease}
+  .btn.primary{background:var(--accent);color:#fff;box-shadow:0 8px 20px -10px rgba(11,91,82,.7)}
+  .btn.primary:hover{transform:translateY(-1px);background:#0a4f47}
+  .btn.ghost{background:#fff;border-color:#d9d5cc;color:var(--ink)}
+  .btn.ghost:hover{border-color:#c3beb2}
+  .fineprint{font-size:13.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 14px}
+  .fineprint span{display:inline-flex;align-items:center;gap:6px}
+  .fineprint span::before{content:"";width:4px;height:4px;border-radius:50%;background:#b9b3a7}
+
+  /* mock dashboard */
+  .mock{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px;position:relative}
+  .mock-head{display:flex;align-items:center;gap:8px;padding:2px 4px 14px;border-bottom:1px solid #f0eee9;margin-bottom:14px}
+  .mock-head b{font-size:12.5px;font-weight:600;letter-spacing:.02em;text-transform:uppercase;color:#7a828d}
+  .lights{display:flex;gap:5px;margin-inline-end:auto}
+  .lights i{width:8px;height:8px;border-radius:50%;background:#e2ded6;display:block}
+  .tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+  .tile{background:#faf9f6;border:1px solid #eeece6;border-radius:12px;padding:11px 12px}
+  .tile u{display:block;text-decoration:none;font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:#8a919b;margin-bottom:3px}
+  .tile strong{font-size:23px;font-weight:640;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+  .tile small{font-size:11.5px;color:var(--muted);display:block;margin-top:1px}
+  .chart{background:#faf9f6;border:1px solid #eeece6;border-radius:12px;padding:12px 12px 26px;margin-bottom:12px}
+  .chart h4{margin:0 0 10px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#8a919b;font-weight:600}
+  .bars{display:flex;align-items:flex-end;gap:9px;height:70px;border-bottom:1px solid #e7e3da}
+  .bar{flex:1;background:linear-gradient(180deg,var(--accent-2),var(--accent));border-radius:5px 5px 3px 3px;position:relative}
+  .bar span{position:absolute;bottom:-16px;left:-4px;right:-4px;text-align:center;font-size:9.5px;color:#8d949e;white-space:nowrap;line-height:1}
+  .bar.hi{background:linear-gradient(180deg,#c98b3f,var(--gold))}
+  .funnel{display:flex;align-items:center;gap:6px;background:#faf9f6;border:1px solid #eeece6;border-radius:12px;padding:11px 12px;font-variant-numeric:tabular-nums}
+  .funnel b{font-size:13.5px;font-weight:620}
+  .funnel i{font-style:normal;color:#b6bcc4;font-size:11px}
+  .funnel u{text-decoration:none;font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:#8a919b;display:block}
+  .badge{position:absolute;top:-14px;inset-inline-end:14px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:11.5px;color:var(--muted);box-shadow:var(--shadow)}
+
+  /* sections */
+  section{padding:58px 0}
+  .sec-head{max-width:64ch;margin-bottom:34px}
+  .kicker{font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:650;margin:0 0 10px}
+  h2{font-size:clamp(23px,2.9vw,31px);line-height:1.18;letter-spacing:-.02em;margin:0 0 12px;font-weight:650}
+  html[lang="ar"] h2{line-height:1.4;letter-spacing:0}
+  .sec-head p{color:var(--muted);margin:0;font-size:16.5px}
+
+  .grid-4{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:0 1px 2px rgba(14,17,22,.03);display:flex;flex-direction:column}
+  .card h3{margin:0 0 6px;font-size:18.5px;font-weight:620;letter-spacing:-.01em}
+  .card p{margin:0;color:#454d58;font-size:15.5px}
+  .price{display:flex;align-items:baseline;gap:7px;margin:auto 0 0;padding-top:14px;border-top:1px solid #f0eee9}
+  .price b{font-size:22px;font-weight:640;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+  .price span{font-size:13px;color:var(--muted)}
+  .card .meta{margin:6px 0 0;font-size:13px;color:var(--muted)}
+
+  .rate-note{margin:18px 0 0;font-size:14.5px;color:var(--muted);background:#fff;border:1px dashed #ddd8cc;border-radius:12px;padding:12px 16px}
+  .rate-note b{color:var(--ink)}
+
+  /* portfolio */
+  .port{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .pcard{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column}
+  .pthumb{padding:18px 18px 0;background:linear-gradient(180deg,#f4f2ec,#faf9f6);height:214px;display:flex;align-items:flex-end}
+  .pthumb .sheet{background:#fff;border:1px solid #e8e5dd;border-radius:10px 10px 0 0;padding:13px 14px;width:100%;box-shadow:0 -1px 0 #fff inset, 0 10px 24px -18px rgba(14,17,22,.5)}
+  .sheettop{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+  .sheettop b{font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:#7f8792;font-weight:620}
+  .sheettop i{font-style:normal;font-size:9.5px;color:#a8aeb7}
+  .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:9px}
+  .kpi{background:#faf9f6;border:1px solid #eeece6;border-radius:7px;padding:6px 7px}
+  .kpi u{text-decoration:none;display:block;font-size:8px;letter-spacing:.05em;text-transform:uppercase;color:#9aa1aa}
+  .kpi b{font-size:13px;font-weight:640;font-variant-numeric:tabular-nums}
+  .mini{display:flex;align-items:flex-end;gap:5px;height:46px;border-bottom:1px solid #e8e5dd}
+  .mini i{flex:1;background:#cfe0dc;border-radius:3px 3px 0 0;display:block}
+  .mini i.a{background:var(--accent)}
+  .mini i.g{background:#e3cba7}
+  .spark{margin-top:10px;opacity:.9}
+  .funnelmini{display:flex;flex-direction:column;gap:4px;margin-top:10px}
+  .funnelmini i{display:block;height:9px;border-radius:4px;background:#dfe8e6}
+  .stagelbl{margin-top:9px;font-size:9px;color:#a0a7b0;letter-spacing:.02em}
+  .pbody{padding:20px 24px 24px;display:flex;flex-direction:column;gap:8px;flex:1}
+  .pbody h3{margin:0;font-size:18px;font-weight:620}
+  .pbody p{margin:0;color:#4b535e;font-size:15px}
+  .figs{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+  .figs span{font-size:12px;background:var(--soft);color:#0a4f47;border-radius:999px;padding:4px 10px;font-variant-numeric:tabular-nums}
+  .pbody .btn{margin-top:auto;align-self:flex-start;padding:9px 16px;font-size:14px}
+
+  /* process */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:s}
+  .step{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+  .step em{font-style:normal;display:grid;place-items:center;width:26px;height:26px;border-radius:8px;background:var(--accent);color:#fff;font-size:13px;font-weight:650;margin-bottom:12px}
+  .step h3{margin:0 0 5px;font-size:16.5px;font-weight:620}
+  .step p{margin:0;color:#4b535e;font-size:15px}
+
+  /* honesty */
+  .honest{background:#0e1116;color:#e8e6e1;border-radius:24px;padding:36px;display:grid;grid-template-columns:1fr 1.15fr;gap:38px;align-items:center}
+  .honest h2{color:#fff;font-size:24px;margin-bottom:10px}
+  .honest p{color:#a9b0ba;margin:0;font-size:15.5px}
+  .honest ul{margin:0;padding-inline-start:18px;color:#cdd3db;font-size:15px}
+  .honest li{margin-bottom:9px}
+  .honest li::marker{color:var(--accent-2)}
+
+  /* about */
+  .about{display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;align-items:start}
+  .about h2{margin-bottom:14px}
+  .about p{color:#454d58;margin:0 0 12px}
+  .langs{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+  .langs span{font-size:12.5px;border:1px solid var(--line);border-radius:999px;padding:5px 11px;background:#fff;color:var(--muted)}
+
+  /* contact */
+  .contact{background:linear-gradient(180deg,#fff,#fbfaf7);border-top:1px solid var(--line)}
+  .cgrid{display:grid;grid-template-columns:1.05fr .95fr;gap:34px;align-items:center}
+  .cbox{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow)}
+  .crow{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid #f0eee9;text-decoration:none}
+  .crow:last-child{border-bottom:0;padding-bottom:0}
+  .crow:first-child{padding-top:0}
+  .crow .ico{width:34px;height:34px;border-radius:10px;background:var(--soft);display:grid;place-items:center;flex:none;color:var(--accent)}
+  .crow .ico svg{width:16px;height:16px}
+  .crow b{display:block;font-size:15px;font-weight:600}
+  .crow small{color:var(--muted);font-size:13px}
+  .crow .arrow{margin-inline-start:auto;color:#b9b3a7}
+  footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);font-size:13.5px}
+  .frow{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+  @media (max-width:960px){
+    .hero-grid,.about,.cgrid,.honest{grid-template-columns:1fr;gap:34px}
+    .port,.grid-4{grid-template-columns:1fr}
+    .steps{grid-template-columns:1fr}
+    .nav-links a:not(.langbtn){display:none}
+    .hero{padding:40px 0 24px}
+    section{padding:44px 0}
+  }
+  @media (max-width:520px){
+    .wrap{padding:0 18px}
+    body{font-size:16.5px}
+    .tiles{gap:8px}
+    .tile strong{font-size:20px}
+    .honest{padding:26px 22px}
+    .brand small{display:none}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top">
+      <span class="mark">OF</span>
+      <span>Omar Farag<small><span class="en">HR analytics &amp; reporting</span><span class="ar">تحليلات وتقارير الموارد البشرية</span></small></span>
+    </a>
+    <nav class="nav-links">
+      <a href="#services"><span class="en">Services</span><span class="ar">الخدمات</span></a>
+      <a href="#work"><span class="en">Samples</span><span class="ar">نماذج العمل</span></a>
+      <a href="#how"><span class="en">How I work</span><span class="ar">طريقة العمل</span></a>
+      <a href="#contact"><span class="en">Contact</span><span class="ar">تواصل</span></a>
+      <button class="langbtn" id="langBtn" type="button" aria-label="Switch language">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 3 2.5 15 0 18M12 3c-2.5 3-2.5 15 0 18"/></svg>
+        <span id="langLabel">العربية</span>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow"><span class="dot"></span>
+        <span class="en">HR analytics &amp; reporting · Cairo · Arabic and English</span>
+        <span class="ar">تحليلات وتقارير الموارد البشرية · القاهرة · عربي وإنجليزي</span>
+      </p>
+
+      <h1 class="en">The HR reporting your team <em>doesn't have time</em> to build.</h1>
+      <h1 class="ar">تقارير الموارد البشرية التي <em>لا يجد فريقك وقتًا</em> لبنائها.</h1>
+
+      <p class="lede en">I'm Omar Farag, an HR business partner. I turn the files you already keep into a one-page dashboard you can read in a minute: headcount, attrition, absence, cost per head, hiring funnel and time to hire.</p>
+      <p class="lede ar">أنا عمر فرج، شريك موارد بشرية. أحوّل الملفات الموجودة عندكم بالفعل إلى لوحة من صفحة واحدة تُقرأ في دقيقة: عدد الموظفين، الدوران، الغياب، التكلفة لكل موظف، وقنوات التوظيف وزمن التوظيف.</p>
+
+      <div class="cta">
+        <a class="btn primary" href="#work">
+          <span class="en">See the two samples</span><span class="ar">شاهد النموذجين</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="btn ghost" href="#contact">
+          <span class="en">Request a sample</span><span class="ar">اطلب نموذجًا</span>
+        </a>
+      </div>
+
+      <div class="fineprint">
+        <span class="en">Power BI or Excel</span><span class="ar">Power BI أو Excel</span>
+        <span class="en">3–5 working days</span><span class="ar">٣ إلى ٥ أيام عمل</span>
+        <span class="en">Report in Arabic or English</span><span class="ar">التقرير بالعربية أو الإنجليزية</span>
+      </div>
+    </div>
+
+    <div class="mock" aria-label="Sample HR dashboard">
+      <div class="badge"><span class="en">Sample · public data</span><span class="ar">نموذج · بيانات عامة</span></div>
+      <div class="mock-head"><div class="lights"><i></i><i></i><i></i></div><b><span class="en">HR dashboard</span><span class="ar">لوحة الموارد البشرية</span></b></div>
+
+      <div class="tiles">
+        <div class="tile"><u><span class="en">Headcount</span><span class="ar">عدد الموظفين</span></u><strong>1,470</strong><small><span class="en">1,470 records</span><span class="ar">١٬٤٧٠ سجلًا</span></small></div>
+        <div class="tile"><u><span class="en">Attrition</span><span class="ar">معدل الدوران</span></u><strong>16.1%</strong><small><span class="en">237 leavers</span><span class="ar">٢٣٧ حالة خروج</span></small></div>
+        <div class="tile"><u><span class="en">First-year attrition</span><span class="ar">دوران السنة الأولى</span></u><strong>34.9%</strong><small><span class="en">under 1 year</span><span class="ar">أقل من سنة</span></small></div>
+        <div class="tile"><u><span class="en">Leavers on overtime</span><span class="ar">خارجون بعمل إضافي</span></u><strong>53.6%</strong><small><span class="en">2.9× the rate</span><span class="ar">٢٫٩ ضعف المعدل</span></small></div>
+      </div>
+
+      <div class="chart">
+        <h4><span class="en">Attrition by department</span><span class="ar">الدوران حسب القسم</span></h4>
+        <div class="bars">
+          <div class="bar hi" style="height:86%"><span class="en">Sales</span><span class="ar">المبيعات</span></div>
+          <div class="bar" style="height:52%"><span class="en">R&amp;D</span><span class="ar">البحث</span></div>
+          <div class="bar hi" style="height:79%"><span class="en">HR</span><span class="ar">الموارد</span></div>
+          <div class="bar" style="height:38%"><span class="en">IT</span><span class="ar">تقنية</span></div>
+          <div class="bar" style="height:44%"><span class="en">Fin.</span><span class="ar">المالية</span></div>
+        </div>
+      </div>
+
+      <div class="chart" style="margin-bottom:12px">
+        <h4><span class="en">Attrition trend, 12 months</span><span class="ar">اتجاه الدوران، ١٢ شهرًا</span></h4>
+        <svg viewBox="0 0 300 58" width="100%" height="58" preserveAspectRatio="none" aria-hidden="true">
+          <defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#0f7a6d" stop-opacity=".22"/><stop offset="100%" stop-color="#0f7a6d" stop-opacity="0"/>
+          </linearGradient></defs>
+          <path d="M0,44 L27,40 L54,46 L81,33 L108,36 L135,26 L162,30 L189,20 L216,24 L243,15 L270,19 L300,11 L300,58 L0,58 Z" fill="url(#g1)"/>
+          <path d="M0,44 L27,40 L54,46 L81,33 L108,36 L135,26 L162,30 L189,20 L216,24 L243,15 L270,19 L300,11" fill="none" stroke="#0b5b52" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+        </svg>
+      </div>
+
+      <div class="funnel">
+        <u><span class="en">Hiring funnel</span><span class="ar">قناة التوظيف</span></u>
+        <b>500</b><i>→</i><b>201</b><i>→</i><b>97</b><i>→</i><b>60</b><i>→</i><b>37</b><i>→</i><b>30</b>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker"><span class="en">Services</span><span class="ar">الخدمات</span></p>
+      <h2 class="en">Four things I build, priced plainly.</h2>
+      <h2 class="ar">أربع خدمات أقدمها، بأسعار واضحة.</h2>
+      <p class="en">Fixed scope, fixed price, one revision included. You send the export or just the list of columns you have, and I tell you what the data can actually support before we start.</p>
+      <p class="ar">نطاق محدد وسعر محدد وتعديل واحد مشمول. ترسل الملف أو حتى قائمة الأعمدة المتاحة لديك، وأخبرك بما يمكن أن تدعمه البيانات فعلًا قبل أن نبدأ.</p>
+    </div>
+
+    <div class="grid-4">
+      <div class="card">
+        <h3 class="en">One-page HR dashboard</h3><h3 class="ar">لوحة موارد بشرية من صفحة واحدة</h3>
+        <p class="en">Headcount, attrition, absence, cost per head and hiring status on a single page, with the filters your managers ask for. Power BI file you can refresh yourself, plus a PDF and a note explaining every measure.</p>
+        <p class="ar">عدد الموظفين والدوران والغياب والتكلفة لكل موظف وحالة التوظيف في صفحة واحدة، مع الفلاتر التي يطلبها المديرون. ملف Power BI قابل للتحديث بنفسك، مع نسخة PDF وورقة تشرح كل مؤشر.</p>
+        <div class="price"><b>$150</b><span class="en">fixed · 3–5 days</span><span class="ar">ثابت · ٣–٥ أيام</span></div>
+        <p class="meta"><span class="en">Sample: attrition &amp; retention</span><span class="ar">النموذج: الدوران والاستبقاء</span></p>
+      </div>
+
+      <div class="card">
+        <h3 class="en">Recruitment &amp; time-to-hire analytics</h3><h3 class="ar">تحليلات التوظيف وزمن التوظيف</h3>
+        <p class="en">Conversion at each stage, which sources actually produce hires, time to hire by role, offer acceptance, and the exact stage where candidates drop out. Built from your ATS export.</p>
+        <p class="ar">التحويل في كل مرحلة، والمصادر التي تنتج تعيينات فعلًا، وزمن التوظيف حسب الوظيفة، ونسبة قبول العروض، والمرحلة التي يُفقد فيها المرشحون. مبنية على تصدير نظام التوظيف لديكم.</p>
+        <div class="price"><b>$120</b><span class="en">fixed · 3–4 days</span><span class="ar">ثابت · ٣–٤ أيام</span></div>
+        <p class="meta"><span class="en">Sample: recruitment funnel</span><span class="ar">النموذج: قناة التوظيف</span></p>
+      </div>
+
+      <div class="card">
+        <h3 class="en">Payroll &amp; attendance reporting</h3><h3 class="ar">تقارير الرواتب والحضور</h3>
+        <p class="en">Monthly pack with exceptions flagged: overtime, lateness, absence patterns, unpaid leave, changes against last month. The file your finance team asks for, produced the same way every month.</p>
+        <p class="ar">حزمة شهرية تُبرز الاستثناءات: العمل الإضافي والتأخير وأنماط الغياب والإجازات غير المدفوعة والتغيرات عن الشهر السابق. الملف الذي يطلبه فريق المالية، يُنتَج بالطريقة نفسها كل شهر.</p>
+        <div class="price"><b>$90</b><span class="en">fixed · 2–4 days</span><span class="ar">ثابت · ٢–٤ أيام</span></div>
+        <p class="meta"><span class="en">Excel or Power BI</span><span class="ar">Excel أو Power BI</span></p>
+      </div>
+
+      <div class="card">
+        <h3 class="en">HR &amp; ATS data cleanup</h3><h3 class="ar">تنظيف بيانات الموارد البشرية والتوظيف</h3>
+        <p class="en">Duplicates removed, dates in one format, departments and job titles standardised, blanks marked instead of guessed. You get the clean file, a short summary of what I changed, and the rows that need your team's decision.</p>
+        <p class="ar">حذف التكرار، وتوحيد صيغة التواريخ، وتوحيد الأقسام والمسميات الوظيفية، وتعليم الخلايا الفارغة بدل تخمينها. تستلم الملف النظيف وملخصًا قصيرًا لما غيّرته والصفوف التي تحتاج قرار فريقك.</p>
+        <div class="price"><b>$50</b><span class="en">fixed · 2–3 days</span><span class="ar">ثابت · ٢–٣ أيام</span></div>
+        <p class="meta"><span class="en">Up to 10,000 rows</span><span class="ar">حتى ١٠٬٠٠٠ صف</span></p>
+      </div>
+    </div>
+
+    <p class="rate-note">
+      <span class="en">Ongoing or custom work: <b>$15/hour</b>. Larger files, extra dashboards or a monthly retainer are quoted per scope, in writing, before anything starts.</span>
+      <span class="ar">الأعمال المستمرة أو المخصصة: <b>١٥ دولارًا للساعة</b>. الملفات الأكبر أو اللوحات الإضافية أو الارتباط الشهري تُسعَّر حسب النطاق، كتابةً، قبل البدء.</span>
+    </p>
+  </div>
+</section>
+
+<section id="work">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker"><span class="en">Samples</span><span class="ar">نماذج العمل</span></p>
+      <h2 class="en">Two dashboards you can look at before you buy anything.</h2>
+      <h2 class="ar">لوحتان يمكنك الاطلاع عليهما قبل أن تشتري أي شيء.</h2>
+      <p class="en">Both are built on public datasets, not on any employer's or client's records. Each one comes with a rebuild guide, so your team can maintain it without me.</p>
+      <p class="ar">كلتاهما مبنية على بيانات عامة، وليست بيانات أي جهة عمل أو عميل. مع كل لوحة دليل لإعادة بنائها، حتى يستطيع فريقك تحديثها دون الحاجة إليّ.</p>
+    </div>
+
+    <div class="port">
+      <article class="pcard">
+        <div class="pthumb">
+          <div class="sheet">
+            <div class="sheettop"><b><span class="en">Attrition &amp; retention</span><span class="ar">الدوران والاستبقاء</span></b><i>A4 · 1 page</i></div>
+            <div class="kpis">
+              <div class="kpi"><u><span class="en">Headcount</span><span class="ar">الموظفون</span></u><b>1,470</b></div>
+              <div class="kpi"><u><span class="en">Attrition</span><span class="ar">الدوران</span></u><b>16.1%</b></div>
+              <div class="kpi"><u><span class="en">Overtime</span><span class="ar">إضافي</span></u><b>30.5%</b></div>
+            </div>
+            <div class="mini">
+              <i class="a" style="height:64%"></i><i style="height:38%"></i><i class="g" style="height:52%"></i><i style="height:44%"></i><i class="a" style="height:80%"></i><i style="height:30%"></i><i style="height:47%"></i><i style="height:35%"></i>
+            </div>
+            <svg class="spark" viewBox="0 0 260 34" width="100%" height="34" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M0,26 L23,22 L46,27 L69,17 L92,21 L115,13 L138,18 L161,10 L184,14 L207,8 L230,12 L260,5" fill="none" stroke="#b9c9c5" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+            </svg>
+          </div>
+        </div>
+        <div class="pbody">
+          <h3 class="en">Attrition and retention dashboard</h3><h3 class="ar">لوحة الدوران والاستبقاء</h3>
+          <p class="en">Where people leave, how early, and what it costs. Built on the public IBM HR dataset of 1,470 employees.</p>
+          <p class="ar">من يخرج ومتى وكم يكلف ذلك. مبنية على مجموعة بيانات IBM العامة لـ ١٬٤٧٠ موظفًا.</p>
+          <div class="figs">
+            <span>16.1% <span class="en">attrition</span><span class="ar">دوران</span></span>
+            <span>34.9% <span class="en">first year</span><span class="ar">السنة الأولى</span></span>
+            <span>2.9× <span class="en">overtime</span><span class="ar">العمل الإضافي</span></span>
+          </div>
+          <a class="btn ghost" href="mailto:omarfarag665@gmail.com?subject=Attrition%20sample%20PDF">
+            <span class="en">Ask for the PDF</span><span class="ar">اطلب ملف PDF</span>
+          </a>
+        </div>
+      </article>
+
+      <article class="pcard">
+        <div class="pthumb">
+          <div class="sheet">
+            <div class="sheettop"><b><span class="en">Recruitment funnel</span><span class="ar">قناة التوظيف</span></b><i>A4 · 1 page</i></div>
+            <div class="kpis">
+              <div class="kpi"><u><span class="en">Applicants</span><span class="ar">المتقدمون</span></u><b>500</b></div>
+              <div class="kpi"><u><span class="en">Hires</span><span class="ar">التعيينات</span></u><b>30</b></div>
+              <div class="kpi"><u><span class="en">Median days</span><span class="ar">الوسيط</span></u><b>37</b></div>
+            </div>
+            <div class="funnelmini">
+              <i style="width:100%"></i><i style="width:74%"></i><i style="width:54%"></i><i style="width:40%"></i><i style="width:30%"></i><i style="width:22%;background:#0b5b52"></i>
+            </div>
+            <div class="stagelbl"><span class="en">Applied · screened · interview · final · offer · hired</span><span class="ar">تقديم · فرز · مقابلة · نهائي · عرض · تعيين</span></div>
+          </div>
+        </div>
+        <div class="pbody">
+          <h3 class="en">Recruitment funnel and time to hire</h3><h3 class="ar">قناة التوظيف وزمن التوظيف</h3>
+          <p class="en">Conversion at every stage, by source and by role, and where candidates are lost. Built on a synthetic ATS export of 500 applicants.</p>
+          <p class="ar">التحويل في كل مرحلة، حسب المصدر والوظيفة، وأين يُفقد المرشحون. مبنية على تصدير اصطناعي لنظام توظيف فيه ٥٠٠ متقدم.</p>
+          <div class="figs">
+            <span>6.0% <span class="en">applicant to hire</span><span class="ar">من متقدم إلى تعيين</span></span>
+            <span>37 <span class="en">median days</span><span class="ar">يوم وسيط</span></span>
+            <span>81% <span class="en">offer acceptance</span><span class="ar">قبول العروض</span></span>
+          </div>
+          <a class="btn ghost" href="mailto:omarfarag665@gmail.com?subject=Recruitment%20funnel%20sample%20PDF">
+            <span class="en">Ask for the PDF</span><span class="ar">اطلب ملف PDF</span>
+          </a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker"><span class="en">How I work</span><span class="ar">طريقة العمل</span></p>
+      <h2 class="en">Three steps, and you see a draft early.</h2>
+      <h2 class="ar">ثلاث خطوات، وترى مسودة مبكرًا.</h2>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <em>1</em>
+        <h3 class="en">Send the file, or just the columns</h3><h3 class="ar">أرسل الملف أو حتى الأعمدة فقط</h3>
+        <p class="en">A sample of 20 rows is enough to start. I reply with what the data can support and what it can't, before any money changes hands.</p>
+        <p class="ar">عينة من ٢٠ صفًا تكفي للبدء. أرد بما يمكن أن تدعمه البيانات وما لا يمكن، قبل أي مقابل مالي.</p>
+      </div>
+      <div class="step">
+        <em>2</em>
+        <h3 class="en">Fixed scope in writing</h3><h3 class="ar">نطاق ثابت مكتوب</h3>
+        <p class="en">One page: the measures, the layout, the delivery date, the price, and the one revision included. Nothing gets added mid-project without a new price.</p>
+        <p class="ar">صفحة واحدة: المؤشرات والتخطيط وموعد التسليم والسعر والتعديل الواحد المشمول. لا يُضاف شيء أثناء العمل دون سعر جديد.</p>
+      </div>
+      <div class="step">
+        <em>3</em>
+        <h3 class="en">Draft, then the file and a walkthrough</h3><h3 class="ar">مسودة، ثم الملف وشرح</h3>
+        <p class="en">You see the dashboard a day or two before the deadline. At the end you get the refreshable file, a PDF, and a short call so your team can run it without me.</p>
+        <p class="ar">ترى اللوحة قبل الموعد بيوم أو يومين. في النهاية تستلم الملف القابل للتحديث ونسخة PDF ومكالمة قصيرة ليتمكن فريقك من تشغيله دوني.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="honest">
+      <div>
+        <h2 class="en">What I won't do</h2>
+        <h2 class="ar">ما لا أفعله</h2>
+        <p class="en">You are going to see a lot of HR dashboards online with invented numbers and invented clients. This page is the opposite of that.</p>
+        <p class="ar">سترى كثيرًا من لوحات الموارد البشرية على الإنترنت بأرقام وعملاء مُختلقين. هذه الصفحة عكس ذلك تمامًا.</p>
+      </div>
+      <ul class="en">
+        <li>No invented clients, no invented testimonials, no logos I haven't worked with.</li>
+        <li>No employer data, and I don't name my employer. Every sample is public or synthetic data, and it says so on the page.</li>
+        <li>If your file can't support a measure, I say so instead of producing a number that looks right.</li>
+        <li>If a job needs a legal or payroll ruling, I point you to a specialist. I build the reporting, not the legal opinion.</li>
+      </ul>
+      <ul class="ar">
+        <li>لا عملاء مُختلقون ولا شهادات مُختلقة ولا شعارات لجهات لم أعمل معها.</li>
+        <li>لا بيانات من جهة عملي، ولا أذكر اسم جهة عملي. كل نموذج مبني على بيانات عامة أو اصطناعية، ومكتوب ذلك عليه.</li>
+        <li>إذا كانت بياناتك لا تدعم مؤشرًا ما، أقول ذلك بدلًا من إنتاج رقم يبدو صحيحًا.</li>
+        <li>إذا احتاج العمل رأيًا قانونيًا أو حكمًا في الرواتب، أوجّهك إلى مختص. أنا أبني التقارير، لا الرأي القانوني.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap about">
+    <div>
+      <p class="kicker"><span class="en">About</span><span class="ar">نبذة</span></p>
+      <h2 class="en">I do the reporting, not just the policy.</h2>
+      <h2 class="ar">أعمل على التقارير، لا على السياسات وحدها.</h2>
+      <div class="langs">
+        <span class="en">Cairo, Egypt</span><span class="ar">القاهرة، مصر</span>
+        <span class="en">Arabic &amp; English</span><span class="ar">عربي وإنجليزي</span>
+        <span class="en">Power BI · Excel</span><span class="ar">Power BI · Excel</span>
+      </div>
+    </div>
+    <div>
+      <p class="en">I'm an HR business partner, and my work sits where HR meets data: headcount and attrition, recruitment funnels and time to hire, attendance and payroll trends, capacity and workforce planning.</p>
+      <p class="ar">أنا شريك موارد بشرية، وعملي يقع حيث تلتقي الموارد البشرية بالبيانات: عدد الموظفين والدوران، وقنوات التوظيف وزمن التوظيف، واتجاهات الحضور والرواتب، والطاقة الاستيعابية وتخطيط القوى العاملة.</p>
+      <p class="en">I currently run HR analytics and business partnering in a healthcare group. Before that I built HR dashboards, recruitment reporting and client-facing performance decks in a fast-growing marketing agency. Everything I offer is work I've done in a real operation, not a course project.</p>
+      <p class="ar">أعمل حاليًا على تحليلات الموارد البشرية والشراكة مع الأعمال في مجموعة رعاية صحية. وقبل ذلك بنيت لوحات موارد بشرية وتقارير توظيف وعروض أداء للعملاء في وكالة تسويق سريعة النمو. كل ما أقدمه عمل قمت به في تشغيل حقيقي، لا مشروع دورة تدريبية.</p>
+      <p class="en">I work in both languages, so the same file can go to a local team and to regional management.</p>
+      <p class="ar">أعمل باللغتين، فيمكن أن يذهب الملف نفسه إلى فريق محلي وإلى الإدارة الإقليمية.</p>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap cgrid">
+    <div>
+      <p class="kicker"><span class="en">Contact</span><span class="ar">تواصل</span></p>
+      <h2 class="en">Send me the file, or just tell me what you're trying to see.</h2>
+      <h2 class="ar">أرسل لي الملف، أو أخبرني فقط بما تريد أن تراه.</h2>
+      <p class="en" style="color:var(--muted);margin:0 0 8px">I reply within one working day. If your data isn't ready, that's fine, we start from the column list.</p>
+      <p class="ar" style="color:var(--muted);margin:0 0 8px">أرد خلال يوم عمل واحد. إن لم تكن بياناتك جاهزة فلا مشكلة، نبدأ من قائمة الأعمدة.</p>
+      <p class="en" style="color:var(--muted);margin:0">Taking on new work now. Cairo time (GMT+2).</p>
+      <p class="ar" style="color:var(--muted);margin:0">أستقبل أعمالًا جديدة الآن. بتوقيت القاهرة (GMT+2).</p>
+    </div>
+
+    <div class="cbox">
+      <a class="crow" href="mailto:omarfarag665@gmail.com">
+        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg></span>
+        <span><b>omarfarag665@gmail.com</b><small><span class="en">Email · best for files</span><span class="ar">بريد إلكتروني · الأفضل للملفات</span></small></span>
+        <span class="arrow">↗</span>
+      </a>
+      <a class="crow" href="https://www.upwork.com/freelancers/~01262d6eaae2e0db71" rel="noopener">
+        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="9"/><path d="M3.5 12h17M12 3.2c2.6 3.2 2.6 14.4 0 17.6M12 3.2c-2.6 3.2-2.6 14.4 0 17.6"/></svg></span>
+        <span><b>Upwork</b><small><span class="en">Hourly and fixed-price contracts</span><span class="ar">عقود بالساعة أو بسعر ثابت</span></small></span>
+        <span class="arrow">↗</span>
+      </a>
+      <a class="crow" href="https://www.fiverr.com/omarfaraghr" rel="noopener">
+        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 8h16v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M8 8V6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></span>
+        <span><b>Fiverr</b><small><span class="en">Fixed packages, small scopes</span><span class="ar">باقات ثابتة ونطاقات صغيرة</span></small></span>
+        <span class="arrow">↗</span>
+      </a>
+      <a class="crow" href="https://khamsat.com/user/omarfarag_hr" rel="noopener">
+        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 3v18M5 8l7-5 7 5v10l-7 3-7-3z"/></svg></span>
+        <span><b>Khamsat</b><small><span class="en">Arabic-language services</span><span class="ar">خدمات بالعربية</span></small></span>
+        <span class="arrow">↗</span>
+      </a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap frow">
+    <span>© 2026 Omar Farag · <span class="en">Cairo, Egypt</span><span class="ar">القاهرة، مصر</span></span>
+    <span class="en">No tracking, no cookies, no external files on this page.</span>
+    <span class="ar">لا تتبّع ولا كوكيز ولا ملفات خارجية في هذه الصفحة.</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var b=document.getElementById('langBtn'), l=document.getElementById('langLabel'), h=document.documentElement;
+  var tEn='Omar Farag — HR analytics and reporting';
+  var tAr='عمر فرج — تحليلات وتقارير الموارد البشرية';
+  b.addEventListener('click',function(){
+    var toAr = h.lang !== 'ar';
+    h.lang = toAr ? 'ar' : 'en';
+    h.dir  = toAr ? 'rtl' : 'ltr';
+    l.textContent = toAr ? 'English' : 'العربية';
+    document.title = toAr ? tAr : tEn;
+  });
+})();
+</script>
+</body>
+</html>

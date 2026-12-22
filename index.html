@@ -142,6 +142,9 @@ ul,ol{padding:0;list-style:none}
 html[lang="en"] .ar{display:none !important}
 html[lang="ar"] .en{display:none !important}
 
+/* numeric ranges keep logical order inside Arabic text */
+.num{direction:ltr;unicode-bidi:bidi-override;display:inline-block}
+
 /* ---------- layout ---------- */
 .wrap{width:min(var(--wrap),100% - 40px);margin-inline:auto}
 .sec{padding-block:clamp(52px,7.5vw,100px)}
@@ -724,11 +727,11 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
               <div class="chart-card">
                 <h5><span class="en">Attrition by tenure band</span><span class="ar">الدوران حسب سنوات الخدمة</span></h5>
                 <div class="barlist tall">
-                  <div class="bcol hi"><i style="height:100%"></i><span class="bv">34.9%</span><span class="bl"><span class="en">0–1y</span><span class="ar" dir="ltr">٠–١</span></span></div>
-                  <div class="bcol"><i style="height:53%"></i><span class="bv">18.4%</span><span class="bl"><span class="en">2–3y</span><span class="ar" dir="ltr">٢–٣</span></span></div>
-                  <div class="bcol"><i style="height:38%"></i><span class="bv">13.1%</span><span class="bl"><span class="en">4–5y</span><span class="ar" dir="ltr">٤–٥</span></span></div>
-                  <div class="bcol"><i style="height:35%"></i><span class="bv">12.3%</span><span class="bl"><span class="en">6–10y</span><span class="ar" dir="ltr">٦–١٠</span></span></div>
-                  <div class="bcol"><i style="height:23%"></i><span class="bv">8.1%</span><span class="bl"><span class="en">11y+</span><span class="ar" dir="ltr">١١+</span></span></div>
+                  <div class="bcol hi"><i style="height:100%"></i><span class="bv">34.9%</span><span class="bl"><span class="en">0–1y</span><span class="ar num">٠–١</span></span></div>
+                  <div class="bcol"><i style="height:53%"></i><span class="bv">18.4%</span><span class="bl"><span class="en">2–3y</span><span class="ar num">٢–٣</span></span></div>
+                  <div class="bcol"><i style="height:38%"></i><span class="bv">13.1%</span><span class="bl"><span class="en">4–5y</span><span class="ar num">٤–٥</span></span></div>
+                  <div class="bcol"><i style="height:35%"></i><span class="bv">12.3%</span><span class="bl"><span class="en">6–10y</span><span class="ar num">٦–١٠</span></span></div>
+                  <div class="bcol"><i style="height:23%"></i><span class="bv">8.1%</span><span class="bl"><span class="en">11y+</span><span class="ar num">١١+</span></span></div>
                 </div>
               </div>
               <div class="chart-card">
@@ -784,7 +787,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
         <p class="en">Headcount, attrition, absence, cost per head and hiring status on one page, with the filters your managers ask for every month. You get the Power BI file you refresh yourself, a PDF for the meeting, and a note that shows how every measure is calculated.</p>
         <p class="ar">عدد الموظفين، الدوران، الغياب، التكلفة لكل موظف، وحالة التوظيف في صفحة واحدة، بالفلاتر اللي مديروك بيطلبوها كل شهر. تستلم ملف Power BI تحدّثه بنفسك، ونسخة PDF للاجتماع، وورقة توضّح إزاي كل مؤشر محسوب.</p>
         <div class="del">
-          <b class="en">3–5 days</b><b class="ar">٣–٥ أيام</b>
+          <b class="en">3–5 days</b><b class="ar"><span class="num">٣–٥</span> أيام</b>
           <span class="en">one revision included · price agreed after a short call</span>
           <span class="ar">تعديل واحد مشمول · السعر يُتفق عليه بعد مكالمة قصيرة</span>
         </div>
@@ -799,7 +802,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
         <p class="en">Which stage loses your candidates, which sources actually produce hires, and how long each role takes from application to offer. Built from your ATS export, so every number traces back to a candidate.</p>
         <p class="ar">أنهي مرحلة بتضيّع المرشحين، وأنهي مصدر بيجيب تعيينات فعلًا، وكل وظيفة بتاخد قد إيه من التقديم للعرض. مبنية على تصدير نظام التوظيف، فكل رقم وراه مرشح.</p>
         <div class="del">
-          <b class="en">3–4 days</b><b class="ar">٣–٤ أيام</b>
+          <b class="en">3–4 days</b><b class="ar"><span class="num">٣–٤</span> أيام</b>
           <span class="en">one revision included · price agreed after a short call</span>
           <span class="ar">تعديل واحد مشمول · السعر يُتفق عليه بعد مكالمة قصيرة</span>
         </div>
@@ -814,7 +817,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
         <p class="en">A monthly pack with the exceptions already flagged: overtime, lateness, absence patterns, unpaid leave, and what changed against last month. Same shape every month, so finance stops asking you to redo it.</p>
         <p class="ar">حزمة شهرية والاستثناءات معلّمة فيها: العمل الإضافي، التأخير، أنماط الغياب، الإجازات غير المدفوعة، واللي اتغير عن الشهر اللي فات. بنفس الشكل كل شهر، فالمالية ما تطلبش منك تعيدها تاني.</p>
         <div class="del">
-          <b class="en">2–4 days</b><b class="ar">٢–٤ أيام</b>
+          <b class="en">2–4 days</b><b class="ar"><span class="num">٢–٤</span> أيام</b>
           <span class="en">one revision included · price agreed after a short call</span>
           <span class="ar">تعديل واحد مشمول · السعر يُتفق عليه بعد مكالمة قصيرة</span>
         </div>
@@ -829,7 +832,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
         <p class="en">Duplicates gone, dates in one format, departments and job titles standardised, blanks marked instead of guessed. You get the clean file, a short list of what I changed, and the rows that need a decision from your team.</p>
         <p class="ar">التكرار بيتشال، والتواريخ تبقى بصيغة واحدة، والأقسام والمسميات الوظيفية تتوحّد، والخلايا الفارغة تتعلّم بدل ما تتخمّن. تستلم الملف النظيف، وقائمة قصيرة باللي غيّرته، والصفوف اللي محتاجة قرار من فريقك.</p>
         <div class="del">
-          <b class="en">2–3 days</b><b class="ar">٢–٣ أيام</b>
+          <b class="en">2–3 days</b><b class="ar"><span class="num">٢–٣</span> أيام</b>
           <span class="en">one revision included · price agreed after a short call</span>
           <span class="ar">تعديل واحد مشمول · السعر يُتفق عليه بعد مكالمة قصيرة</span>
         </div>

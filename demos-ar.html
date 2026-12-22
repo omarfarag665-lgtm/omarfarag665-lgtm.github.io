@@ -365,18 +365,19 @@ function drawBars(svg,bars,opt){
 }
 function drawFunnel(svg,stages,opt){
   opt=opt||{};wipe(svg);
-  var W=560,H=260,L=8,R=8,T=10,row=(H-T-6)/stages.length;
+  var W=560,H=260,T=10,R=10,LAB=104,row=(H-T-6)/stages.length;
+  var track=W-LAB-R-58;
   var mx=Math.max.apply(null,stages.map(function(s){return s.v;}));mx=mx<=0?1:mx;
   stages.forEach(function(s,i){
-    var y=T+row*i, bw=Math.max(6,(s.v/mx)*(W-L-R-150));
-    var bg=mk('rect',{x:L,y:y+4,width:W-L-R,height:row-12,rx:8,fill:'#F4F0FF'});
+    var y=T+row*i, bw=Math.max(4,(s.v/mx)*track);
+    var name=mk('text',{x:0,y:y+row/2+4,class:'axl',fill:'#4A4463','font-size':'10.5','font-weight':'700'});
+    name.textContent=s.l;svg.appendChild(name);
+    var bg=mk('rect',{x:LAB,y:y+4,width:track,height:row-12,rx:8,fill:'#F4F0FF'});
     svg.appendChild(bg);
-    var bar=mk('rect',{x:L,y:y+4,width:bw,height:row-12,rx:8,class:'fbar'});
+    var bar=mk('rect',{x:LAB,y:y+4,width:bw,height:row-12,rx:8,class:'fbar'});
     tipify(bar,s.l+': '+(opt.fmt?opt.fmt(s.v):n0(s.v)),null);
     svg.appendChild(bar);
-    var name=mk('text',{x:L+10,y:y+row/2+4,class:'axl',fill:'#fff','font-size':'11','font-weight':'700'});
-    name.textContent=s.l;svg.appendChild(name);
-    var val=mk('text',{x:W-R,y:y+row/2+4,'text-anchor':'end',class:'axl','font-size':'11','font-weight':'700'});
+    var val=mk('text',{x:W-R,y:y+row/2+4,'text-anchor':'end',class:'axl','font-size':'10.5','font-weight':'700',fill:'#171329'});
     val.textContent=opt.fmt?opt.fmt(s.v):n0(s.v);svg.appendChild(val);
   });
 }

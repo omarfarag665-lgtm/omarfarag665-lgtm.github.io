@@ -227,7 +227,7 @@ footer{padding-block:24px;border-top:1px solid var(--line);background:#FBFAFF;fo
   <div class="wrap">
     <p class="kicker"><span class="en">Live demos</span><span class="ar">نماذج حية</span></p>
     <h1><span class="en">Try the dashboards before you send a file.</span><span class="ar">جرّب اللوحات قبل ما تبعت أي ملف.</span></h1>
-    <p class="lede"><span class="en">Four working demos, one per service. Change the filters and the numbers, the charts and the tables move with them. Hover or tap a bar to read the exact value.</span><span class="ar">أربع لوحات شغالة، واحدة لكل خدمة. غيّر الفلاتر والأرقام والرسوم والجداول بتتغير معاها. حطّ الماوس أو المس العمود وتشوف الرقم بالظبط.</span></p>
+    <p class="lede"><span class="en">Four working demos, one per service. Change the filters and the numbers, the charts and the tables move with them. Hover or tap a bar to read the exact value.</span><span class="ar">أربع لوحات شغالة، واحدة لكل خدمة. غيّر الفلاتر والأرقام والرسوم والجداول بتتغير معاها. حط ماوسك على العمود أو دوس عليه، وتشوف الرقم بالظبط.</span></p>
     <p class="demo-badge"><i></i><span class="en">Every figure here is demo data, generated for this page. No client or employer data.</span><span class="ar">كل رقم هنا بيانات تجريبية اتعملت للصفحة دي. مفيش بيانات عميل ولا جهة عمل.</span></p>
   </div>
 </section>
@@ -243,20 +243,20 @@ footer{padding-block:24px;border-top:1px solid var(--line);background:#FBFAFF;fo
     <div class="panel-head">
       <h2><span class="en">HR one-pager</span><span class="ar">لوحة الموارد البشرية من صفحة واحدة</span></h2>
       <p class="q"><span class="en">Answers: how many people do we have, how many are leaving, how much time are we losing, and what does a head cost us this month?</span><span class="ar">بتجاوب على: عندنا كام موظف، وكام واحد بيمشي، وبنخسر قد إيه وقت، والموظف بيكلفنا كام الشهر ده؟</span></p>
-      <p class="send"><span class="en">To get your own: send a 20-row sample of your headcount file, with the column names for department, start date, leave date and salary.</span><span class="ar">عشان تعملها ليك: ابعت ٢٠ صف من ملف الموظفين، ومعاهم أسماء الأعمدة: القسم، تاريخ التعيين، تاريخ الخروج، والراتب.</span></p>
+      <p class="send"><span class="en">To get your own: send a 20-row sample of your headcount file, with the column names for department, start date, leave date and salary.</span><span class="ar">عشان أعملها لك: ابعت ٢٠ صف من ملف الموظفين، ومعاهم أسماء الأعمدة: القسم، تاريخ التعيين، تاريخ الخروج، والراتب.</span></p>
     </div>
     <div class="filters">
       <div class="field"><label for="hr-period"><span class="en">Period</span><span class="ar">الفترة</span></label>
         <select id="hr-period"><option value="3">Last 3 months</option><option value="6">Last 6 months</option><option value="12" selected>Last 12 months</option></select></div>
       <div class="field"><label for="hr-dept"><span class="en">Department</span><span class="ar">القسم</span></label>
         <select id="hr-dept"><option value="all">All departments</option></select></div>
-      <div class="field"><label><span class="en">Attrition shown as</span><span class="ar">الدوران يظهر كـ</span></label>
+      <div class="field"><label><span class="en">Attrition shown as</span><span class="ar">الدوران يظهر إزاي</span></label>
         <div class="seg" id="hr-mode"><button type="button" data-v="rate" class="on"><span class="en">Rate</span><span class="ar">نسبة</span></button><button type="button" data-v="count"><span class="en">Count</span><span class="ar">عدد</span></button></div></div>
     </div>
     <div class="kpis" id="hr-kpis"></div>
     <div class="charts">
       <div class="chart-card"><h3 id="hr-line-t"></h3><p class="hint" id="hr-line-h"></p><svg id="hr-line" viewBox="0 0 560 240" role="img"></svg></div>
-      <div class="chart-card"><h3><span class="en">Headcount by department, latest month</span><span class="ar">الموظفون حسب القسم، آخر شهر</span></h3><p class="hint"><span class="en">Click a bar to filter by that department.</span><span class="ar">اضغط على العمود تفلتر بالقسم ده.</span></p><svg id="hr-bars" viewBox="0 0 560 240" role="img"></svg></div>
+      <div class="chart-card"><h3><span class="en">Headcount by department, latest month</span><span class="ar">الموظفون حسب القسم، آخر شهر</span></h3><p class="hint"><span class="en">Click a bar to filter by that department.</span><span class="ar">دوس على العمود تفلتر بالقسم ده.</span></p><svg id="hr-bars" viewBox="0 0 560 240" role="img"></svg></div>
     </div>
   </section>
 
@@ -296,7 +296,7 @@ footer{padding-block:24px;border-top:1px solid var(--line);background:#FBFAFF;fo
     </div>
     <div class="kpis" id="pay-kpis"></div>
     <div class="charts">
-      <div class="chart-card"><h3><span class="en">Overtime hours by department</span><span class="ar">ساعات الأوفر تايم حسب القسم</span></h3><p class="hint"><span class="en">Tap a bar to filter by that department.</span><span class="ar">اضغط على العمود تفلتر بالقسم ده.</span></p><svg id="pay-bars" viewBox="0 0 560 240" role="img"></svg></div>
+      <div class="chart-card"><h3><span class="en">Overtime hours by department</span><span class="ar">ساعات الأوفر تايم حسب القسم</span></h3><p class="hint"><span class="en">Tap a bar to filter by that department.</span><span class="ar">دوس على العمود تفلتر بالقسم ده.</span></p><svg id="pay-bars" viewBox="0 0 560 240" role="img"></svg></div>
       <div class="chart-card"><h3><span class="en">Payroll total, last 12 months</span><span class="ar">إجمالي الرواتب، آخر ١٢ شهر</span></h3><p class="hint"><span class="en">Index, same month last year = 100.</span><span class="ar">مؤشر، نفس الشهر السنة اللي فاتت = ١٠٠.</span></p><svg id="pay-line" viewBox="0 0 560 240" role="img"></svg></div>
     </div>
   </section>
@@ -323,7 +323,7 @@ footer{padding-block:24px;border-top:1px solid var(--line);background:#FBFAFF;fo
   <div class="wrap">
     <span dir="ltr">© 2026 Omar Farag</span><span class="en"> · Cairo, Egypt</span><span class="ar"> · القاهرة، مصر</span>
     <span class="en"> · Demo data only, nothing from a client or an employer.</span>
-    <span class="ar"> · بيانات تجريبية فقط، ولا حاجة من عميل أو جهة عمل.</span>
+    <span class="ar"> · بيانات تجريبية بس، مفيش حاجة من عميل ولا جهة عمل.</span>
   </div>
 </footer>
 <div id="tip" role="status" aria-live="polite"></div>

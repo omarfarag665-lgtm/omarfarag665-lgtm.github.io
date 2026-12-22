@@ -485,18 +485,13 @@ html[dir="rtl"] .honest li::after{transform:rotate(45deg)}
 .cgrid p.cnote{color:var(--ink2);font-size:.98rem;margin-bottom:10px}
 .cbadges{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
 .cbadges span{font-size:.76rem;font-weight:700;color:var(--ink2);background:rgba(255,255,255,.8);border:1px solid var(--line);border-radius:999px;padding:6px 12px}
-.quick{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.quick .btn{justify-content:center;padding:14px 16px;font-size:.95rem}
-.quick .btn svg{width:19px;height:19px}
-.qnum{margin:10px 0 0;font-size:.8rem;font-weight:700;color:var(--muted);text-align:center;letter-spacing:.02em}
-.orsep{display:flex;align-items:center;gap:12px;margin:20px 0 16px;color:var(--muted);font-size:.74rem;font-weight:800}
-.orsep .en{letter-spacing:.12em;text-transform:uppercase}
-.orsep:before,.orsep:after{content:"";height:1px;background:var(--line);flex:1}
 .fcard{
   background:#fff;border:1px solid var(--line);border-radius:24px;
   padding:26px 24px;box-shadow:0 30px 60px -44px rgba(52,20,140,.7);
 }
 .form{display:grid;gap:14px}
+.field label .req{color:#D93025;font-weight:800;margin-inline-start:2px}
+.field .hint{display:block;margin-top:6px;font-size:.78rem;color:var(--muted)}
 .field label{display:block;font-size:.8rem;font-weight:700;color:var(--ink2);margin-bottom:6px}
 .field input,.field textarea{
   width:100%;font:inherit;font-size:.95rem;color:var(--ink);
@@ -1121,27 +1116,22 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
     </div>
 
     <div class="fcard" id="contactCard">
-      <div class="quick">
-        <a class="btn primary" data-wa href="https://wa.me/201008531748?text=Hi%20Omar%2C%20I%20saw%20your%20site%20and%20I%27d%20like%20to%20talk%20about%20an%20HR%20dashboard." target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2c-5.5 0-9.96 4.46-9.96 9.96 0 1.76.46 3.42 1.27 4.86L2 22l5.3-1.38a9.9 9.9 0 0 0 4.74 1.2h.01c5.5 0 9.96-4.46 9.96-9.96S17.54 2 12.04 2Zm0 18.02c-1.5 0-2.9-.4-4.12-1.1l-.3-.18-3.14.82.84-3.06-.19-.31a8.06 8.06 0 0 1-1.24-4.29c0-4.45 3.62-8.06 8.07-8.06 2.16 0 4.18.84 5.7 2.36a8 8 0 0 1 2.36 5.7c0 4.45-3.62 8.06-8.06 8.06Zm4.42-6.03c-.24-.12-1.43-.7-1.65-.78-.22-.08-.38-.12-.54.12-.16.24-.62.78-.76.94-.14.16-.28.18-.52.06-.24-.12-1.02-.38-1.94-1.2-.72-.64-1.2-1.42-1.34-1.66-.14-.24-.02-.37.1-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.54-1.3-.74-1.78-.2-.47-.4-.4-.54-.41h-.46c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2 0 1.18.86 2.32.98 2.48.12.16 1.7 2.6 4.12 3.64.58.25 1.03.4 1.38.51.58.18 1.11.16 1.53.1.46-.07 1.43-.58 1.63-1.15.2-.56.2-1.05.14-1.15-.06-.1-.22-.16-.46-.28Z"/></svg><span class="en">WhatsApp</span><span class="ar">واتساب</span>
-        </a>
-        <a class="btn ghost" href="tel:+201008531748">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M6.5 3.5h2.2l1.6 4-2 1.4a12 12 0 0 0 5.3 5.3l1.4-2 4 1.6v2.2a2.5 2.5 0 0 1-2.7 2.5A16.5 16.5 0 0 1 4 6.2 2.5 2.5 0 0 1 6.5 3.5Z"/></svg><span class="en">Call</span><span class="ar">اتصل</span>
-        </a>
-      </div>
-      <p class="qnum"><span dir="ltr">0100 853 1748</span></p>
-      <p class="orsep"><span class="en">or send the form</span><span class="ar">أو ابعت الفورم</span></p>
       <form class="form" id="contactForm" action="https://formspree.io/f/xbgyzblz" method="POST">
         <div class="field">
-          <label for="cf-name"><span class="en">Your name</span><span class="ar">اسمك</span></label>
+          <label for="cf-name"><span class="en">Your name <span class="req" aria-hidden="true">*</span></span><span class="ar">اسمك <span class="req" aria-hidden="true">*</span></span></label>
           <input id="cf-name" name="name" type="text" autocomplete="name" required>
         </div>
         <div class="field">
-          <label for="cf-email"><span class="en">Email</span><span class="ar">البريد الإلكتروني</span></label>
+          <label for="cf-email"><span class="en">Email <span class="req" aria-hidden="true">*</span></span><span class="ar">البريد الإلكتروني <span class="req" aria-hidden="true">*</span></span></label>
           <input id="cf-email" name="email" type="email" autocomplete="email" required>
         </div>
         <div class="field">
-          <label for="cf-message"><span class="en">What do you need?</span><span class="ar">ما الذي تحتاجه؟</span></label>
+          <label for="cf-phone"><span class="en">Phone number <span class="req" aria-hidden="true">*</span></span><span class="ar">رقم الموبايل <span class="req" aria-hidden="true">*</span></span></label>
+          <input id="cf-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required>
+          <small class="hint"><span class="en">So I can call you back</span><span class="ar">عشان أكلمك</span></small>
+        </div>
+        <div class="field">
+          <label for="cf-message"><span class="en">What do you need? <span class="req" aria-hidden="true">*</span></span><span class="ar">ما الذي تحتاجه؟ <span class="req" aria-hidden="true">*</span></span></label>
           <textarea id="cf-message" name="message" rows="4" required></textarea>
         </div>
         <div class="hp" aria-hidden="true">
@@ -1196,14 +1186,6 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
     for(var i=0;i<links.length;i++){ links[i].setAttribute('href', base + '#' + links[i].getAttribute('data-demo')); }
   }
   syncDemos(document.documentElement.lang === 'ar');
-  var waEn = "Hi Omar, I saw your site and I'd like to talk about an HR dashboard.";
-  var waAr = "أهلًا عمر، شفت الموقع وحابب أتكلم عن داشبورد موارد بشرية.";
-  function syncQuick(ar){
-    var a = document.querySelector('#contact a[data-wa]');
-    if (!a) return;
-    a.setAttribute('href', 'https://wa.me/201008531748?text=' + encodeURIComponent(ar ? waAr : waEn));
-  }
-  syncQuick(document.documentElement.lang === 'ar');
   var tEn='Omar Farag · HR dashboards and reporting, Arabic and English';
   var tAr='عمر فرج · لوحات وتقارير الموارد البشرية، بالعربي والإنجليزي';
   b.addEventListener('click',function(){
@@ -1213,7 +1195,6 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
     l.textContent = toAr ? 'English' : 'العربية';
     document.title = toAr ? tAr : tEn;
     syncDemos(toAr);
-    syncQuick(toAr);
   });
 })();
 </script>

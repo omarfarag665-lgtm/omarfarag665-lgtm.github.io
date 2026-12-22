@@ -474,6 +474,27 @@ footer{padding-block:26px;border-top:1px solid var(--line);background:#FBFAFF}
 .footrow{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-content:space-between;font-size:.8rem;color:var(--muted)}
 .fnote{white-space:nowrap}
 
+/* ---------- live demos ---------- */
+.sec-demos{background:linear-gradient(180deg,#F1EBFF 0%,#F8F5FF 100%)}
+.demo-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:clamp(22px,3vw,34px)}
+@media(max-width:980px){.demo-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.demo-grid{grid-template-columns:1fr}}
+.dcard{display:flex;flex-direction:column;gap:6px;background:#fff;border:1px solid var(--line);border-radius:20px;
+  padding:18px 18px 16px;text-decoration:none;color:inherit;
+  transition:transform .16s var(--ease),box-shadow .16s var(--ease),border-color .16s var(--ease)}
+.dcard:hover{transform:translateY(-3px);border-color:#DCD2FF;box-shadow:var(--sh-md)}
+.dic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;
+  background:linear-gradient(160deg,#F1ECFF,#E1D8FF);color:var(--violet-deep)}
+.dic svg{width:18px;height:18px}
+.dcard b{font-size:.95rem;font-weight:800;letter-spacing:-.01em;margin-top:4px}
+html[lang="ar"] .dcard b{letter-spacing:0}
+.dcard small{font-size:.8rem;color:var(--muted);line-height:1.55;font-weight:600}
+.dgo{margin-top:auto;padding-top:12px;font-size:.8rem;font-weight:800;color:var(--violet-deep)}
+.trylink{display:inline-block;margin-top:10px;font-size:.8rem;font-weight:800;color:var(--violet-deep);text-decoration:none}
+.trylink:hover{text-decoration:underline}
+.rowbtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.rowbtns .btn{margin:0}
+
 /* ---------- focus ---------- */
 a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
   outline:2px solid var(--violet);outline-offset:3px;
@@ -537,6 +558,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
     <nav class="nav-links">
       <a href="#services"><span class="en">Services</span><span class="ar">الخدمات</span></a>
       <a href="#work"><span class="en">Samples</span><span class="ar">نماذج العمل</span></a>
+      <a href="#demos"><span class="en">Demos</span><span class="ar">نماذج حية</span></a>
       <a href="#projects"><span class="en">Projects</span><span class="ar">المشاريع</span></a>
       <a href="#how"><span class="en">How I work</span><span class="ar">طريقة العمل</span></a>
       <a class="nav-cta" href="#contact"><span class="en">Contact</span><span class="ar">تواصل</span></a>
@@ -691,6 +713,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
           <span class="ar">تعديل واحد مشمول · السعر يُتفق عليه بعد مكالمة قصيرة</span>
         </div>
         <p class="meta"><span class="en">Sample: attrition &amp; retention</span><span class="ar">النموذج: الدوران والاستبقاء</span></p>
+        <a class="trylink" data-demo="hr" href="demos.html#hr"><span class="en">Try the demo</span><span class="ar">جرّب النموذج</span> →</a>
       </article>
 
       <article class="svc">
@@ -705,6 +728,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
           <span class="ar">تعديل واحد مشمول · السعر يُتفق عليه بعد مكالمة قصيرة</span>
         </div>
         <p class="meta"><span class="en">Sample: recruitment funnel</span><span class="ar">النموذج: قناة التوظيف</span></p>
+        <a class="trylink" data-demo="rec" href="demos.html#rec"><span class="en">Try the demo</span><span class="ar">جرّب النموذج</span> →</a>
       </article>
 
       <article class="svc">
@@ -719,6 +743,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
           <span class="ar">تعديل واحد مشمول · السعر يُتفق عليه بعد مكالمة قصيرة</span>
         </div>
         <p class="meta"><span class="en">Excel or Power BI</span><span class="ar">Excel أو Power BI</span></p>
+        <a class="trylink" data-demo="pay" href="demos.html#pay"><span class="en">Try the demo</span><span class="ar">جرّب النموذج</span> →</a>
       </article>
 
       <article class="svc">
@@ -733,6 +758,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
           <span class="ar">تعديل واحد مشمول · السعر يُتفق عليه بعد مكالمة قصيرة</span>
         </div>
         <p class="meta"><span class="en">Up to 10,000 rows</span><span class="ar">حتى ١٠٬٠٠٠ صف</span></p>
+        <a class="trylink" data-demo="clean" href="demos.html#clean"><span class="en">Try the demo</span><span class="ar">جرّب النموذج</span> →</a>
       </article>
     </div>
 
@@ -774,16 +800,17 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
         <div class="samp-body">
           <h3 class="en">What is attrition costing us, and who is leaving in their first year?</h3>
           <h3 class="ar">الدوران بيكلفنا كام، ومين بيمشي في أول سنة؟</h3>
-          <p class="en">Where people leave, how early, and which departments carry the cost. Built on IBM's public HR dataset of 1,470 employees. Ask for the PDF and you get the dashboard plus the rebuild guide.</p>
-          <p class="ar">مين بيمشي، وبعد قد إيه، وأنهي أقسام شايلة التكلفة. مبنية على مجموعة بيانات IBM العامة لـ ١٬٤٧٠ موظفًا. اطلب الـ PDF وتستلم اللوحة مع دليل إعادة بنائها.</p>
+          <p class="en">Where people leave, how early, and which departments carry the cost. Built on IBM's public HR dataset of 1,470 employees. Open it below, or read the PDF.</p>
+          <p class="ar">مين بيمشي، وبعد قد إيه، وأنهي أقسام شايلة التكلفة. مبنية على مجموعة بيانات IBM العامة لـ ١٬٤٧٠ موظفًا. افتحها تحت، أو اقرأ ملف الـ PDF.</p>
           <div class="figs">
             <span>16.1% <span class="en">attrition</span><span class="ar">دوران</span></span>
             <span>34.9% <span class="en">first year</span><span class="ar">السنة الأولى</span></span>
             <span>2.9× <span class="en">overtime</span><span class="ar">العمل الإضافي</span></span>
           </div>
-          <a class="btn ghost small" href="mailto:omarfarag665@gmail.com?subject=Attrition%20sample%20PDF">
-            <span class="en">Ask for the PDF</span><span class="ar">اطلب ملف PDF</span>
-          </a>
+          <div class="rowbtns">
+            <a class="btn primary small" data-demo="hr" href="demos.html#hr"><span class="en">Open the live demo</span><span class="ar">افتح النموذج الحي</span></a>
+            <a class="btn ghost small" href="pdf/attrition-retention.pdf" target="_blank" rel="noopener"><span class="en">Open the PDF</span><span class="ar">افتح ملف PDF</span></a>
+          </div>
         </div>
       </article>
 
@@ -816,11 +843,50 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
             <span>37 <span class="en">median days</span><span class="ar">يوم وسيط</span></span>
             <span>81% <span class="en">offer acceptance</span><span class="ar">قبول العروض</span></span>
           </div>
-          <a class="btn ghost small" href="mailto:omarfarag665@gmail.com?subject=Recruitment%20funnel%20sample%20PDF">
-            <span class="en">Ask for the PDF</span><span class="ar">اطلب ملف PDF</span>
-          </a>
+          <div class="rowbtns">
+            <a class="btn primary small" data-demo="rec" href="demos.html#rec"><span class="en">Open the live demo</span><span class="ar">افتح النموذج الحي</span></a>
+            <a class="btn ghost small" href="pdf/recruitment-funnel.pdf" target="_blank" rel="noopener"><span class="en">Open the PDF</span><span class="ar">افتح ملف PDF</span></a>
+          </div>
         </div>
       </article>
+    </div>
+  </div>
+</section>
+
+<section id="demos" class="sec sec-demos">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker"><span class="en">Live demos</span><span class="ar">نماذج حية</span></p>
+      <h2 class="en">Try the work yourself, before you send anything.</h2>
+      <h2 class="ar">جرّب الشغل بنفسك، قبل ما تبعت أي حاجة.</h2>
+      <p class="en">Four working dashboards with demo data, one per service. Change the filters, tap the bars for the exact numbers, and see what the file looks like in your hands.</p>
+      <p class="ar">أربع لوحات شغالة ببيانات تجريبية، واحدة لكل خدمة. غيّر الفلاتر، واضغط على الأعمدة تشوف الأرقام بالظبط، وشوف الملف شكله إيه في إيدك.</p>
+    </div>
+    <div class="demo-grid">
+      <a class="dcard" data-demo="hr" href="demos.html#hr">
+        <span class="dic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg></span>
+        <b><span class="en">HR one-pager</span><span class="ar">لوحة الموارد البشرية</span></b>
+        <small><span class="en">Headcount, attrition, absence and cost per head, with a period and department filter.</span><span class="ar">الموظفون والدوران والغياب والتكلفة لكل موظف، بفلاتر للفترة والقسم.</span></small>
+        <span class="dgo"><span class="en">Open the demo →</span><span class="ar">افتح النموذج ←</span></span>
+      </a>
+      <a class="dcard" data-demo="rec" href="demos.html#rec">
+        <span class="dic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4 2v-8z"/></svg></span>
+        <b><span class="en">Recruitment and time to hire</span><span class="ar">التوظيف وزمن التوظيف</span></b>
+        <small><span class="en">A funnel by source, and the days each role takes from applying to offer.</span><span class="ar">قناة توظيف حسب المصدر، والأيام اللي بتاخدها كل وظيفة من التقديم للعرض.</span></small>
+        <span class="dgo"><span class="en">Open the demo →</span><span class="ar">افتح النموذج ←</span></span>
+      </a>
+      <a class="dcard" data-demo="pay" href="demos.html#pay">
+        <span class="dic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>
+        <b><span class="en">Payroll and attendance</span><span class="ar">الرواتب والحضور</span></b>
+        <small><span class="en">Overtime, lateness, absence and what changed against last month, by department.</span><span class="ar">الأوفر تايم والتأخير والغياب، واللي اتغير عن الشهر اللي فات، حسب القسم.</span></small>
+        <span class="dgo"><span class="en">Open the demo →</span><span class="ar">افتح النموذج ←</span></span>
+      </a>
+      <a class="dcard" data-demo="clean" href="demos.html#clean">
+        <span class="dic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/><path d="M17 15l2 2 3-3"/></svg></span>
+        <b><span class="en">Data cleanup</span><span class="ar">تنظيف البيانات</span></b>
+        <small><span class="en">The same rows before and after, with what changed and what still needs your call.</span><span class="ar">نفس الصفوف قبل وبعد، مع اللي اتغير واللي لسه محتاج قرارك.</span></small>
+        <span class="dgo"><span class="en">Open the demo →</span><span class="ar">افتح النموذج ←</span></span>
+      </a>
     </div>
   </div>
 </section>
@@ -831,8 +897,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
       <p class="kicker"><span class="en">Projects</span><span class="ar">المشاريع</span></p>
       <h2 class="en">Four pieces of work. Two of them you can open right now.</h2>
       <h2 class="ar">أربعة أعمال، اثنان منهم تقدر تفتحهم دلوقتي.</h2>
-      <p class="en">Ask for either dashboard PDF. The compliance reference and the prototype are described here, because neither is a public file.</p>
-      <p class="ar">اطلب ملف PDF لأي من اللوحتين. مرجع الامتثال والنموذج الأولي موصوفان هنا، لأن مفيش منهم ملف عام.</p>
+      <p class="en">Both dashboards open in the browser, as a live demo or as a PDF. The compliance reference and the prototype are described here, because neither is a public file.</p>
+      <p class="ar">اللوحتان بتفتحوا في المتصفح، كنموذج حي أو PDF. مرجع الامتثال والنموذج الأولي موصوفان هنا، لأن مفيش منهم ملف عام.</p>
     </div>
 
     <div class="prj-grid">
@@ -851,9 +917,10 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
           <h3 class="ar">لوحة الدوران والاستبقاء</h3>
           <p class="en">Where people leave, how early, and what it costs. One page built on the public IBM HR dataset of 1,470 employees, with a rebuild guide so your team can maintain it.</p>
           <p class="ar">من يخرج ومتى وكم يكلف ذلك. صفحة واحدة مبنية على مجموعة بيانات IBM العامة لـ ١٬٤٧٠ موظفًا، مع دليل لإعادة بنائها ليحدّثها فريقك بنفسه.</p>
-          <a class="btn ghost small" href="mailto:omarfarag665@gmail.com?subject=Attrition%20sample%20PDF">
-            <span class="en">Ask for the PDF</span><span class="ar">اطلب ملف PDF</span>
-          </a>
+          <div class="rowbtns">
+            <a class="btn primary small" data-demo="hr" href="demos.html#hr"><span class="en">Open the live demo</span><span class="ar">افتح النموذج الحي</span></a>
+            <a class="btn ghost small" href="pdf/attrition-retention.pdf" target="_blank" rel="noopener"><span class="en">Open the PDF</span><span class="ar">افتح ملف PDF</span></a>
+          </div>
         </div>
       </article>
 
@@ -872,9 +939,10 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
           <h3 class="ar">قناة التوظيف وزمن التوظيف</h3>
           <p class="en">Conversion at every stage, by source and by role, and where candidates drop out. Built on a synthetic ATS export of 500 applicants.</p>
           <p class="ar">التحويل في كل مرحلة، حسب المصدر والوظيفة، وأين يُفقد المرشحون. مبنية على تصدير اصطناعي لنظام توظيف فيه ٥٠٠ متقدم.</p>
-          <a class="btn ghost small" href="mailto:omarfarag665@gmail.com?subject=Recruitment%20funnel%20sample%20PDF">
-            <span class="en">Ask for the PDF</span><span class="ar">اطلب ملف PDF</span>
-          </a>
+          <div class="rowbtns">
+            <a class="btn primary small" data-demo="rec" href="demos.html#rec"><span class="en">Open the live demo</span><span class="ar">افتح النموذج الحي</span></a>
+            <a class="btn ghost small" href="pdf/recruitment-funnel.pdf" target="_blank" rel="noopener"><span class="en">Open the PDF</span><span class="ar">افتح ملف PDF</span></a>
+          </div>
         </div>
       </article>
 
@@ -1072,6 +1140,12 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 (function(){
   var b=document.getElementById('langBtn'), l=document.getElementById('langLabel'), h=document.documentElement;
   if(!b) return;
+  function syncDemos(ar){
+    var base = ar ? 'demos-ar.html' : 'demos.html';
+    var links = document.querySelectorAll('a[data-demo]');
+    for(var i=0;i<links.length;i++){ links[i].setAttribute('href', base + '#' + links[i].getAttribute('data-demo')); }
+  }
+  syncDemos(document.documentElement.lang === 'ar');
   var tEn='Omar Farag · HR dashboards and reporting, Arabic and English';
   var tAr='عمر فرج · لوحات وتقارير الموارد البشرية، بالعربي والإنجليزي';
   b.addEventListener('click',function(){
@@ -1080,6 +1154,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
     h.dir  = toAr ? 'rtl' : 'ltr';
     l.textContent = toAr ? 'English' : 'العربية';
     document.title = toAr ? tAr : tEn;
+    syncDemos(toAr);
   });
 })();
 </script>

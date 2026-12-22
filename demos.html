@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live demos · Omar Farag</title>
+<meta name="description" content="Four working HR dashboard demos with synthetic data: one-page HR reporting, recruitment and time to hire, payroll and attendance, and HR data cleanup.">
+<meta name="theme-color" content="#F6F3FF">
+<style>
+:root{
+  --bg:#F7F5FF;--ink:#171329;--ink2:#4A4463;--muted:#6E6889;
+  --line:#E7E1F8;--line2:#F1EDFB;--violet:#6B4BFF;--violet-deep:#3B1FA8;
+  --violet-soft:#EDE7FF;--mint:#B9F2D9;--mint-ink:#0C6B51;--peach:#FFD9C9;
+  --dark:#141024;--r-lg:22px;--r-md:16px;--sh-sm:0 1px 2px rgba(23,19,41,.05);
+  --sh-md:0 18px 40px -30px rgba(52,20,140,.55);--ease:cubic-bezier(.2,.7,.3,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.6;
+  font-family:ui-sans-serif,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans Arabic",sans-serif;
+  -webkit-font-smoothing:antialiased}
+html[lang="en"] .ar{display:none !important}
+html[lang="ar"] .en{display:none !important}
+html[lang="ar"] body{font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif}
+h1,h2,h3{margin:0;letter-spacing:-.02em;line-height:1.2}
+p{margin:0}
+a{color:inherit}
+.wrap{width:min(1180px,100% - 40px);margin:0 auto}
+@media(max-width:560px){.wrap{width:calc(100% - 28px)}}
+/* header */
+.top{position:sticky;top:0;z-index:30;background:rgba(247,245,255,.86);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.top-in{display:flex;align-items:center;gap:14px;height:66px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand .mark{width:38px;height:38px;border-radius:12px;background:linear-gradient(150deg,#8B6BFF,#5A34F0);color:#fff;
+  display:grid;place-items:center;font-weight:800;font-size:.82rem;letter-spacing:.02em}
+.brand b{display:block;font-size:.92rem;letter-spacing:-.01em}
+.brand small{display:block;font-size:.72rem;color:var(--muted);font-weight:600}
+.topnav{margin-inline-start:auto;display:flex;gap:18px;align-items:center}
+.topnav a{font-size:.84rem;font-weight:700;color:var(--ink2);text-decoration:none}
+.topnav a:hover{color:var(--violet-deep)}
+.langbtn{display:inline-flex;align-items:center;gap:7px;background:#fff;border:1px solid var(--line);
+  border-radius:999px;padding:8px 13px;font:inherit;font-size:.8rem;font-weight:700;color:var(--ink2);cursor:pointer}
+.langbtn:hover{border-color:#D8CCFF;color:var(--violet-deep)}
+/* hero */
+.dhead{padding:clamp(30px,4vw,52px) 0 clamp(16px,2vw,24px);
+  background:radial-gradient(700px 320px at 12% 0%,#E9E1FF 0%,rgba(233,225,255,0) 62%),
+             radial-gradient(620px 300px at 88% 10%,#E2F8EF 0%,rgba(226,248,239,0) 60%)}
+.kicker{font-size:.74rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--violet-deep);margin-bottom:10px}
+html[lang="ar"] .kicker{letter-spacing:.02em;font-size:.8rem;text-transform:none}
+.dhead h1{font-size:clamp(1.75rem,3.6vw,2.6rem);font-weight:800;max-width:22ch}
+html[lang="ar"] .dhead h1{max-width:26ch;line-height:1.32}
+.lede{margin-top:12px;max-width:62ch;color:var(--ink2);font-size:clamp(.95rem,1.2vw,1.05rem)}
+.demo-badge{margin-top:14px;display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);
+  border-radius:999px;padding:7px 13px;font-size:.78rem;font-weight:700;color:var(--ink2)}
+.demo-badge i{width:8px;height:8px;border-radius:50%;background:var(--mint-ink);flex:none}
+/* tabs */
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:14px 0 4px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 15px;
+  font:inherit;font-size:.82rem;font-weight:700;color:var(--ink2);cursor:pointer;white-space:nowrap}
+.tabs button.on{background:var(--dark);border-color:var(--dark);color:#fff}
+.tabs button:hover{border-color:#D8CCFF}
+/* panel */
+.panel{display:none;padding:18px 0 40px}
+.panel.on{display:block}
+.panel-head h2{font-size:clamp(1.15rem,2vw,1.45rem);font-weight:800}
+.panel-head .q{margin-top:8px;font-size:.95rem;color:var(--ink2);max-width:70ch}
+.panel-head .send{margin-top:10px;font-size:.86rem;color:var(--muted);max-width:70ch}
+.panel-head .send b{color:var(--violet-deep)}
+/* filters */
+.filters{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;margin:18px 0 4px}
+.field{display:flex;flex-direction:column;gap:5px}
+.field label{font-size:.7rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+html[lang="ar"] .field label{letter-spacing:0;text-transform:none;font-size:.74rem}
+.field select{appearance:none;background:#fff;border:1px solid var(--line);border-radius:12px;padding:9px 34px 9px 12px;
+  font:inherit;font-size:.85rem;font-weight:600;color:var(--ink);min-width:150px;cursor:pointer;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%236E6889' stroke-width='1.8'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 12px center}
+html[dir="rtl"] .field select{padding:9px 12px 9px 34px;background-position:left 12px center}
+.seg{display:inline-flex;background:#fff;border:1px solid var(--line);border-radius:12px;padding:4px;gap:2px}
+.seg button{border:0;background:transparent;padding:7px 13px;border-radius:9px;font:inherit;font-size:.82rem;font-weight:700;color:var(--ink2);cursor:pointer}
+.seg button.on{background:var(--violet);color:#fff}
+/* kpis */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:12px;margin:18px 0}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:var(--r-md);padding:14px 16px;box-shadow:var(--sh-sm)}
+.kpi .lab{font-size:.7rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+html[lang="ar"] .kpi .lab{letter-spacing:0;text-transform:none;font-size:.76rem}
+.kpi .val{font-size:clamp(1.35rem,2.4vw,1.7rem);font-weight:800;letter-spacing:-.02em;margin-top:5px;font-variant-numeric:tabular-nums}
+.kpi .sub{font-size:.74rem;color:var(--muted);margin-top:3px}
+/* charts */
+.charts{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:900px){.charts{grid-template-columns:1fr}}
+.chart-card{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:14px 16px 8px;box-shadow:var(--sh-sm);min-width:0}
+.chart-card h3{font-size:.9rem;font-weight:800;margin-bottom:6px}
+.chart-card .hint{font-size:.74rem;color:var(--muted);margin-bottom:6px}
+svg{width:100%;height:auto;display:block;overflow:visible}
+.ax{stroke:#EDE7F8;stroke-width:1}
+.axl{fill:#8A85A3;font-size:10px;font-weight:600}
+.bar{fill:#6B4BFF;transition:opacity .15s}
+.bar.dim{fill:#DCD2FF}
+.bar:hover{opacity:.8}
+.fbar{fill:#6B4BFF}
+.fbar:hover{opacity:.85}
+.ln{fill:none;stroke:#6B4BFF;stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round}
+.ar-f{fill:rgba(107,75,255,.10)}
+.dot{fill:#fff;stroke:#6B4BFF;stroke-width:2}
+.dot:hover{fill:#6B4BFF}
+#tip{position:fixed;left:0;top:0;pointer-events:none;background:var(--dark);color:#fff;font-size:.76rem;font-weight:600;
+  padding:6px 9px;border-radius:8px;opacity:0;transform:translate(-50%,-130%);transition:opacity .12s;z-index:60;white-space:nowrap}
+#tip.on{opacity:1}
+/* table */
+.tbl-wrap{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:6px 4px;overflow-x:auto;margin-top:14px}
+table{width:100%;border-collapse:collapse;font-size:.82rem}
+th,td{padding:9px 12px;border-bottom:1px solid var(--line2);text-align:start;white-space:nowrap}
+th{font-size:.7rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+html[lang="ar"] th{letter-spacing:0;text-transform:none;font-size:.76rem}
+tbody tr:last-child td{border-bottom:0}
+tr.flag td{background:#FFFBF0}
+.chg{background:#FFF1CC;border-radius:5px;padding:1px 5px;font-weight:700}
+.bad{color:#B42318;font-weight:700}
+.ok{color:var(--mint-ink);font-weight:700}
+.mut{color:var(--muted)}
+/* footer */
+footer{padding-block:24px;border-top:1px solid var(--line);background:#FBFAFF;font-size:.8rem;color:var(--muted)}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="index.html" data-site>
+      <span class="mark">OF</span>
+      <span><b>Omar Farag</b><small><span class="en">Demo dashboards</span><span class="ar">نماذج تفاعلية</span></small></span>
+    </a>
+    <nav class="topnav">
+      <a href="index.html" data-site><span class="en">Back to the site</span><span class="ar">رجوع للموقع</span></a>
+    </nav>
+    <button class="langbtn" id="langBtn" type="button" aria-label="Switch language">
+      <span id="langLabel">العربية</span>
+    </button>
+  </div>
+</header>
+
+<main>
+<section class="dhead">
+  <div class="wrap">
+    <p class="kicker"><span class="en">Live demos</span><span class="ar">نماذج حية</span></p>
+    <h1><span class="en">Try the dashboards before you send a file.</span><span class="ar">جرّب اللوحات قبل ما تبعت أي ملف.</span></h1>
+    <p class="lede"><span class="en">Four working demos, one per service. Change the filters and the numbers, the charts and the tables move with them. Hover or tap a bar to read the exact value.</span><span class="ar">أربع لوحات شغالة، واحدة لكل خدمة. غيّر الفلاتر والأرقام والرسوم والجداول بتتغير معاها. حطّ الماوس أو المس العمود وتشوف الرقم بالظبط.</span></p>
+    <p class="demo-badge"><i></i><span class="en">Every figure here is demo data, generated for this page. No client or employer data.</span><span class="ar">كل رقم هنا بيانات تجريبية اتعملت للصفحة دي. مفيش بيانات عميل ولا جهة عمل.</span></p>
+  </div>
+</section>
+
+<div class="wrap">
+  <nav class="tabs" id="tabs" aria-label="Demos">
+    <button type="button" data-tab="hr" class="on"><span class="en">HR one-pager</span><span class="ar">لوحة الموارد البشرية</span></button>
+    <button type="button" data-tab="rec"><span class="en">Recruitment and time to hire</span><span class="ar">التوظيف وزمن التوظيف</span></button>
+    <button type="button" data-tab="pay"><span class="en">Payroll and attendance</span><span class="ar">الرواتب والحضور</span></button>
+    <button type="button" data-tab="clean"><span class="en">Data cleanup</span><span class="ar">تنظيف البيانات</span></button>
+  </nav>
+  <section class="panel on" id="tab-hr">
+    <div class="panel-head">
+      <h2><span class="en">HR one-pager</span><span class="ar">لوحة الموارد البشرية من صفحة واحدة</span></h2>
+      <p class="q"><span class="en">Answers: how many people do we have, how many are leaving, how much time are we losing, and what does a head cost us this month?</span><span class="ar">بتجاوب على: عندنا كام موظف، وكام واحد بيمشي، وبنخسر قد إيه وقت، والموظف بيكلفنا كام الشهر ده؟</span></p>
+      <p class="send"><span class="en">To get your own: send a 20-row sample of your headcount file, with the column names for department, start date, leave date and salary.</span><span class="ar">عشان تعملها ليك: ابعت ٢٠ صف من ملف الموظفين، ومعاهم أسماء الأعمدة: القسم، تاريخ التعيين، تاريخ الخروج، والراتب.</span></p>
+    </div>
+    <div class="filters">
+      <div class="field"><label for="hr-period"><span class="en">Period</span><span class="ar">الفترة</span></label>
+        <select id="hr-period"><option value="3">Last 3 months</option><option value="6">Last 6 months</option><option value="12" selected>Last 12 months</option></select></div>
+      <div class="field"><label for="hr-dept"><span class="en">Department</span><span class="ar">القسم</span></label>
+        <select id="hr-dept"><option value="all">All departments</option></select></div>
+      <div class="field"><label><span class="en">Attrition shown as</span><span class="ar">الدوران يظهر كـ</span></label>
+        <div class="seg" id="hr-mode"><button type="button" data-v="rate" class="on"><span class="en">Rate</span><span class="ar">نسبة</span></button><button type="button" data-v="count"><span class="en">Count</span><span class="ar">عدد</span></button></div></div>
+    </div>
+    <div class="kpis" id="hr-kpis"></div>
+    <div class="charts">
+      <div class="chart-card"><h3 id="hr-line-t"></h3><p class="hint" id="hr-line-h"></p><svg id="hr-line" viewBox="0 0 560 240" role="img"></svg></div>
+      <div class="chart-card"><h3><span class="en">Headcount by department, latest month</span><span class="ar">الموظفون حسب القسم، آخر شهر</span></h3><p class="hint"><span class="en">Click a bar to filter by that department.</span><span class="ar">اضغط على العمود تفلتر بالقسم ده.</span></p><svg id="hr-bars" viewBox="0 0 560 240" role="img"></svg></div>
+    </div>
+  </section>
+
+  <section class="panel" id="tab-rec">
+    <div class="panel-head">
+      <h2><span class="en">Recruitment and time to hire</span><span class="ar">التوظيف وزمن التوظيف</span></h2>
+      <p class="q"><span class="en">Answers: which stage loses our candidates, which source actually produces hires, and how many days pass between applying and starting?</span><span class="ar">بتجاوب على: أنهي مرحلة بتضيّع المرشحين، وأنهي مصدر بيجيب تعيينات فعلًا، وكام يوم بيعدّي من التقديم لحد التعيين؟</span></p>
+      <p class="send"><span class="en">To get your own: send an export from your ATS, or just the stage names you use and one quarter of data.</span><span class="ar">عشان تعملها ليك: ابعت تصدير من نظام التوظيف، أو حتى أسماء المراحل اللي بتستخدموها وبيانات ربع سنة واحد.</span></p>
+    </div>
+    <div class="filters">
+      <div class="field"><label for="rec-period"><span class="en">Period</span><span class="ar">الفترة</span></label>
+        <select id="rec-period"><option value="3">Last 3 months</option><option value="6">Last 6 months</option><option value="12" selected>Last 12 months</option></select></div>
+      <div class="field"><label for="rec-src"><span class="en">Source</span><span class="ar">المصدر</span></label>
+        <select id="rec-src"><option value="all">All sources</option></select></div>
+      <div class="field"><label><span class="en">Funnel shown as</span><span class="ar">القناة تظهر كـ</span></label>
+        <div class="seg" id="rec-mode"><button type="button" data-v="count" class="on"><span class="en">Counts</span><span class="ar">أعداد</span></button><button type="button" data-v="conv"><span class="en">% of applicants</span><span class="ar">٪ من المتقدمين</span></button></div></div>
+    </div>
+    <div class="kpis" id="rec-kpis"></div>
+    <div class="charts">
+      <div class="chart-card"><h3><span class="en">Funnel, this period</span><span class="ar">القناة في الفترة دي</span></h3><p class="hint"><span class="en">Tap a stage for the exact number.</span><span class="ar">اضغط على مرحلة تشوف الرقم بالظبط.</span></p><svg id="rec-funnel" viewBox="0 0 560 260" role="img"></svg></div>
+      <div class="chart-card"><h3><span class="en">Median days to hire, by month</span><span class="ar">وسيط أيام التوظيف، شهر بشهر</span></h3><p class="hint"><span class="en">Days from application to accepted offer.</span><span class="ar">الأيام من التقديم لحد قبول العرض.</span></p><svg id="rec-line" viewBox="0 0 560 240" role="img"></svg></div>
+    </div>
+  </section>
+  <section class="panel" id="tab-pay">
+    <div class="panel-head">
+      <h2><span class="en">Payroll and attendance</span><span class="ar">الرواتب والحضور</span></h2>
+      <p class="q"><span class="en">Answers: what changed this month, who is running overtime, and where the exceptions sit before finance asks.</span><span class="ar">بتجاوب على: إيه اللي اتغير الشهر ده، ومين شغال أوفر تايم، وفين الاستثناءات قبل ما المالية تسأل.</span></p>
+      <p class="send"><span class="en">To get your own: send last month's attendance export and the payroll summary, plus the month before for the comparison.</span><span class="ar">عشان تعملها ليك: ابعت تصدير الحضور وملخص الرواتب لآخر شهر، والشهر اللي قبله عشان المقارنة.</span></p>
+    </div>
+    <div class="filters">
+      <div class="field"><label for="pay-month"><span class="en">Month</span><span class="ar">الشهر</span></label>
+        <select id="pay-month"></select></div>
+      <div class="field"><label for="pay-dept"><span class="en">Department</span><span class="ar">القسم</span></label>
+        <select id="pay-dept"><option value="all">All departments</option></select></div>
+      <div class="field"><label><span class="en">Exceptions shown as</span><span class="ar">الاستثناءات تظهر كـ</span></label>
+        <div class="seg" id="pay-mode"><button type="button" data-v="count" class="on"><span class="en">Counts</span><span class="ar">أعداد</span></button><button type="button" data-v="pct"><span class="en">Per 100 staff</span><span class="ar">لكل ١٠٠ موظف</span></button></div></div>
+    </div>
+    <div class="kpis" id="pay-kpis"></div>
+    <div class="charts">
+      <div class="chart-card"><h3><span class="en">Overtime hours by department</span><span class="ar">ساعات الأوفر تايم حسب القسم</span></h3><p class="hint"><span class="en">Tap a bar to filter by that department.</span><span class="ar">اضغط على العمود تفلتر بالقسم ده.</span></p><svg id="pay-bars" viewBox="0 0 560 240" role="img"></svg></div>
+      <div class="chart-card"><h3><span class="en">Payroll total, last 12 months</span><span class="ar">إجمالي الرواتب، آخر ١٢ شهر</span></h3><p class="hint"><span class="en">Index, same month last year = 100.</span><span class="ar">مؤشر، نفس الشهر السنة اللي فاتت = ١٠٠.</span></p><svg id="pay-line" viewBox="0 0 560 240" role="img"></svg></div>
+    </div>
+  </section>
+
+  <section class="panel" id="tab-clean">
+    <div class="panel-head">
+      <h2><span class="en">HR data cleanup</span><span class="ar">تنظيف بيانات الموارد البشرية</span></h2>
+      <p class="q"><span class="en">Answers: what does my file look like before and after, and which rows still need a decision from my team?</span><span class="ar">بتجاوب على: ملفي شكله إيه قبل وبعد، وأنهي صفوف لسه محتاجة قرار من فريقي؟</span></p>
+      <p class="send"><span class="en">To get your own: send the messy file as it is. You get it back clean, a list of what changed, and the rows I could not decide for you.</span><span class="ar">عشان تعملها ليك: ابعت الملف زي ما هو. ترجعلك نسخة نظيفة، وقائمة باللي اتغير، والصفوف اللي ماينفعش أقررها بدالك.</span></p>
+    </div>
+    <div class="filters">
+      <div class="field"><label for="clean-issue"><span class="en">Issue type</span><span class="ar">نوع المشكلة</span></label>
+        <select id="clean-issue"><option value="all">All issues</option><option value="duplicate">Duplicates</option><option value="date">Date formats</option><option value="dept">Department spelling</option><option value="blank">Blank fields</option></select></div>
+      <div class="field"><label><span class="en">Table shows</span><span class="ar">الجدول يعرض</span></label>
+        <div class="seg" id="clean-mode"><button type="button" data-v="before" class="on"><span class="en">Before</span><span class="ar">قبل</span></button><button type="button" data-v="after"><span class="en">After</span><span class="ar">بعد</span></button></div></div>
+    </div>
+    <div class="kpis" id="clean-kpis"></div>
+    <div class="tbl-wrap"><table id="clean-tbl"><thead></thead><tbody></tbody></table></div>
+  </section>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span dir="ltr">© 2026 Omar Farag</span><span class="en"> · Cairo, Egypt</span><span class="ar"> · القاهرة، مصر</span>
+    <span class="en"> · Demo data only, nothing from a client or an employer.</span>
+    <span class="ar"> · بيانات تجريبية فقط، ولا حاجة من عميل أو جهة عمل.</span>
+  </div>
+</footer>
+<div id="tip" role="status" aria-live="polite"></div>
+<script>
+(function(){
+var AR = document.documentElement.lang === 'ar';
+function t(en,ar){ return AR ? ar : en; }
+function n0(n){ return Math.round(n).toLocaleString('en-US'); }
+function n1(n){ return (Math.round(n*10)/10).toLocaleString('en-US',{minimumFractionDigits:1,maximumFractionDigits:1}); }
+function pct(n){ return n1(n)+'%'; }
+
+var ME=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+var MA=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+var MN = AR?MA:ME;
+var DEPTS=[{k:'sales',en:'Sales',ar:'المبيعات'},{k:'ops',en:'Operations',ar:'العمليات'},{k:'hr',en:'HR',ar:'الموارد البشرية'},{k:'tech',en:'Technology',ar:'التقنية'},{k:'fin',en:'Finance',ar:'المالية'}];
+var SRC=[{k:'linkedin',en:'LinkedIn',ar:'لينكدإن'},{k:'referral',en:'Referral',ar:'ترشيح'},{k:'agency',en:'Agency',ar:'وكالة'},{k:'careers',en:'Careers page',ar:'صفحة الوظائف'}];
+function dn(k){var d=DEPTS.filter(function(x){return x.k===k;})[0];return d?(AR?d.ar:d.en):k;}
+function sn(k){var d=SRC.filter(function(x){return x.k===k;})[0];return d?(AR?d.ar:d.en):k;}
+
+/* deterministic pseudo random so the demo looks the same on every load */
+function rng(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;var t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+
+/* ---------- demo data ---------- */
+var PROF={sales:{hc:178,leave:.016,abs:.034,ot:4,cost:9600},
+          ops:{hc:236,leave:.018,abs:.042,ot:7,cost:8400},
+          hr:{hc:33,leave:.010,abs:.025,ot:2,cost:10900},
+          tech:{hc:94,leave:.013,abs:.021,ot:3,cost:14200},
+          fin:{hc:41,leave:.009,abs:.018,ot:2.5,cost:11800}};
+var HR=[],REC=[];
+(function(){
+  var r=rng(20261222);
+  DEPTS.forEach(function(d){
+    var p=PROF[d.k];
+    for(var m=0;m<12;m++){
+      var g=1+(m-5.5)*0.004;
+      var hc=Math.round(p.hc*g*(0.985+r()*0.03));
+      HR.push({m:m,d:d.k,hc:hc,
+        leavers:Math.max(0,Math.round(hc*p.leave*(0.65+r()*0.85))),
+        absence:Math.round(hc*p.abs*21*(0.8+r()*0.45)),
+        ot:Math.round(hc*p.ot*(0.82+r()*0.36)),
+        late:Math.round(hc*(0.28+r()*0.18)),
+        unpaid:Math.round(hc*0.012*(0.5+r())),
+        payroll:Math.round(hc*p.cost*(0.975+r()*0.05)*(1+m*0.006))});
+    }
+  });
+  var base={linkedin:120,referral:52,agency:34,careers:86};
+  SRC.forEach(function(s){
+    for(var m=0;m<12;m++){
+      var a=Math.round(base[s.k]*(0.75+r()*0.5));
+      REC.push({m:m,s:s.k,applied:a,
+        screened:Math.round(a*(0.42+r()*0.12)),
+        interview:Math.round(a*(0.20+r()*0.08)),
+        final:Math.round(a*(0.085+r()*0.04)),
+        offer:Math.round(a*(0.045+r()*0.025)),
+        hired:Math.max(1,Math.round(a*(0.032+r()*0.02))),
+        days:Math.round(38+r()*22)});
+    }
+  });
+})();
+function rows(dep,mFrom){return HR.filter(function(x){return (dep==='all'||x.d===dep)&&x.m>=mFrom;});}
+function byMonth(list){var out=[];for(var m=0;m<12;m++){var g=list.filter(function(x){return x.m===m;});if(g.length)out.push({m:m,hc:g.reduce(function(a,b){return a+b.hc;},0),leavers:g.reduce(function(a,b){return a+b.leavers;},0),absence:g.reduce(function(a,b){return a+b.absence;},0),ot:g.reduce(function(a,b){return a+b.ot;},0),late:g.reduce(function(a,b){return a+b.late;},0),unpaid:g.reduce(function(a,b){return a+b.unpaid;},0),payroll:g.reduce(function(a,b){return a+b.payroll;},0)});}return out;}
+
+/* ---------- svg helpers ---------- */
+var NS='http://www.w3.org/2000/svg';
+function mk(n,a){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);return e;}
+function wipe(s){while(s.firstChild)s.removeChild(s.firstChild);}
+var tip=document.getElementById('tip');
+function showTip(x,y,txt){tip.textContent=txt;tip.classList.add('on');tip.style.left=Math.min(window.innerWidth-12,Math.max(70,x))+'px';tip.style.top=Math.max(30,y)+'px';}
+function hideTip(){tip.classList.remove('on');}
+function tipify(node,text,onClick){
+  node.setAttribute('data-tip',text);
+  node.addEventListener('mouseenter',function(e){showTip(e.clientX,e.clientY-10,text);});
+  node.addEventListener('mousemove',function(e){showTip(e.clientX,e.clientY-10,text);});
+  node.addEventListener('mouseleave',hideTip);
+  node.addEventListener('click',function(e){showTip(e.clientX,e.clientY-10,text);setTimeout(hideTip,2400);if(onClick)onClick();});
+  node.style.cursor=onClick?'pointer':'default';
+}
+function drawLine(svg,pts,opt){
+  opt=opt||{};wipe(svg);
+  var W=560,H=240,L=48,R=14,T=16,B=30;
+  var vals=pts.map(function(p){return p.v;});
+  var mx=Math.max.apply(null,vals);mx=mx<=0?1:mx*1.18;
+  var iw=W-L-R,ih=H-T-B;
+  var X=function(i){return L+(pts.length<2?iw/2:iw*i/(pts.length-1));};
+  var Y=function(v){return T+ih-(v/mx)*ih;};
+  for(var g=0;g<=3;g++){
+    var y=T+ih*g/3,v=mx*(1-g/3);
+    svg.appendChild(mk('line',{x1:L,y1:y,x2:W-R,y2:y,class:'ax'}));
+    var tx=mk('text',{x:L-8,y:y+3,'text-anchor':'end',class:'axl'});
+    tx.textContent=opt.fmt?opt.fmt(v):n0(v);svg.appendChild(tx);
+  }
+  var d='',a='';
+  pts.forEach(function(p,i){var x=X(i),y=Y(p.v);d+=(i?' L':'M')+x.toFixed(1)+' '+y.toFixed(1);a+=(i?' L':'M')+x.toFixed(1)+' '+y.toFixed(1);});
+  a+=' L'+X(pts.length-1).toFixed(1)+' '+(T+ih)+' L'+X(0).toFixed(1)+' '+(T+ih)+' Z';
+  svg.appendChild(mk('path',{d:a,class:'ar-f'}));
+  svg.appendChild(mk('path',{d:d,class:'ln'}));
+  var step=Math.ceil(pts.length/6);
+  pts.forEach(function(p,i){
+    var c=mk('circle',{cx:X(i),cy:Y(p.v),r:4,class:'dot'});
+    tipify(c,(opt.label?opt.label(p,i):p.l)+': '+(opt.fmt?opt.fmt(p.v):n0(p.v)));
+    svg.appendChild(c);
+    if(i%step===0||i===pts.length-1){
+      var tx=mk('text',{x:X(i),y:H-8,'text-anchor':'middle',class:'axl'});
+      tx.textContent=p.l;svg.appendChild(tx);
+    }
+  });
+}
+function drawBars(svg,bars,opt){
+  opt=opt||{};wipe(svg);
+  var W=560,H=240,L=16,R=16,T=18,B=34;
+  var mx=Math.max.apply(null,bars.map(function(b){return b.v;}));mx=mx<=0?1:mx*1.15;
+  var iw=W-L-R,ih=H-T-B,slot=iw/bars.length,bw=Math.min(58,slot*0.56);
+  bars.forEach(function(b,i){
+    var x=L+slot*i+(slot-bw)/2,h=Math.max(2,(b.v/mx)*ih),y=T+ih-h;
+    var r=mk('rect',{x:x,y:y,width:bw,height:h,rx:8,class:'bar'+(b.dim?' dim':'')});
+    tipify(r,b.l+': '+(opt.fmt?opt.fmt(b.v):n0(b.v)),b.k&&opt.onClick?function(){opt.onClick(b.k);}:null);
+    svg.appendChild(r);
+    var tx=mk('text',{x:x+bw/2,y:H-12,'text-anchor':'middle',class:'axl'});
+    tx.textContent=b.l;svg.appendChild(tx);
+  });
+}
+function drawFunnel(svg,stages,opt){
+  opt=opt||{};wipe(svg);
+  var W=560,H=260,L=8,R=8,T=10,row=(H-T-6)/stages.length;
+  var mx=Math.max.apply(null,stages.map(function(s){return s.v;}));mx=mx<=0?1:mx;
+  stages.forEach(function(s,i){
+    var y=T+row*i, bw=Math.max(6,(s.v/mx)*(W-L-R-150));
+    var bg=mk('rect',{x:L,y:y+4,width:W-L-R,height:row-12,rx:8,fill:'#F4F0FF'});
+    svg.appendChild(bg);
+    var bar=mk('rect',{x:L,y:y+4,width:bw,height:row-12,rx:8,class:'fbar'});
+    tipify(bar,s.l+': '+(opt.fmt?opt.fmt(s.v):n0(s.v)),null);
+    svg.appendChild(bar);
+    var name=mk('text',{x:L+10,y:y+row/2+4,class:'axl',fill:'#fff','font-size':'11','font-weight':'700'});
+    name.textContent=s.l;svg.appendChild(name);
+    var val=mk('text',{x:W-R,y:y+row/2+4,'text-anchor':'end',class:'axl','font-size':'11','font-weight':'700'});
+    val.textContent=opt.fmt?opt.fmt(s.v):n0(s.v);svg.appendChild(val);
+  });
+}
+function kpi(lab,val,sub){return '<div class="kpi"><div class="lab">'+lab+'</div><div class="val">'+val+'</div>'+(sub?'<div class="sub">'+sub+'</div>':'')+'</div>';}
+/* ================= DEMO 1: HR one-pager ================= */
+var hrP=document.getElementById('hr-period'),hrD=document.getElementById('hr-dept'),hrM=document.getElementById('hr-mode');
+var hrMode='rate';
+DEPTS.forEach(function(d){var o=document.createElement('option');o.value=d.k;o.textContent=dn(d.k);hrD.appendChild(o);});
+function hrRender(){
+  var N=+hrP.value,dep=hrD.value;
+  var months=byMonth(rows(dep,12-N));
+  var avgHc=months.reduce(function(a,b){return a+b.hc;},0)/months.length;
+  var last=months[months.length-1];
+  var leavers=months.reduce(function(a,b){return a+b.leavers;},0);
+  var abs=months.reduce(function(a,b){return a+b.absence;},0);
+  var ot=months.reduce(function(a,b){return a+b.ot;},0);
+  var attr=avgHc?leavers/avgHc*100:0;
+  var absRate=avgHc?(abs/(avgHc*21*N))*100:0;
+  var cph=last.hc?last.payroll/last.hc:0;
+  document.getElementById('hr-kpis').innerHTML=
+    kpi(t('Headcount','عدد الموظفين'),n0(last.hc),t('Latest month','آخر شهر'))+
+    kpi(t('Attrition','الدوران'),hrMode==='rate'?pct(attr):n0(leavers),t('Over the period','خلال الفترة'))+
+    kpi(t('Absence rate','نسبة الغياب'),pct(absRate),t('Working days lost','أيام عمل ضايعة'))+
+    kpi(t('Overtime hours','ساعات الأوفر تايم'),n0(ot),t('Over the period','خلال الفترة'))+
+    kpi(t('Cost per head','التكلفة لكل موظف'),'EGP '+n0(cph),t('Latest month, demo figure','آخر شهر، رقم تجريبي'));
+  document.getElementById('hr-line-t').textContent=hrMode==='rate'?t('Attrition rate, month by month','نسبة الدوران، شهر بشهر'):t('Leavers, month by month','عدد الخارجين، شهر بشهر');
+  document.getElementById('hr-line-h').textContent=hrMode==='rate'?t('Leavers divided by headcount, each month.','الخارجون مقسومين على عدد الموظفين، كل شهر.'):t('Number of people who left, each month.','عدد اللي مشيوا، كل شهر.');
+  drawLine(document.getElementById('hr-line'),
+    months.map(function(m){return {l:MN[m.m],v:hrMode==='rate'?(m.hc?m.leavers/m.hc*100:0):m.leavers};}),
+    {fmt:hrMode==='rate'?pct:n0});
+  var lm=months[months.length-1].m;
+  var bars=DEPTS.map(function(d){
+    var row=HR.filter(function(r){return r.m===lm&&r.d===d.k;})[0];
+    return {l:dn(d.k),v:row?row.hc:0,k:d.k,dim:dep!=='all'&&dep!==d.k};
+  });
+  drawBars(document.getElementById('hr-bars'),bars,{onClick:function(k){hrD.value=k;hrRender();}});
+}
+hrP.addEventListener('change',hrRender);hrD.addEventListener('change',hrRender);
+hrM.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;[].forEach.call(hrM.children,function(x){x.classList.toggle('on',x===b);});hrMode=b.getAttribute('data-v');hrRender();});
+
+/* ================= DEMO 2: recruitment ================= */
+var recP=document.getElementById('rec-period'),recS=document.getElementById('rec-src'),recM=document.getElementById('rec-mode');
+var recMode='count';
+SRC.forEach(function(s){var o=document.createElement('option');o.value=s.k;o.textContent=sn(s.k);recS.appendChild(o);});
+function recRender(){
+  var N=+recP.value,src=recS.value;
+  var list=REC.filter(function(r){return (src==='all'||r.s===src)&&r.m>=12-N;});
+  function s(f){return list.reduce(function(a,b){return a+b[f];},0);}
+  var applied=s('applied'),hired=s('hired'),offer=s('offer');
+  var days=list.reduce(function(a,b){return a+b.days*b.hired;},0)/(hired||1);
+  var acc=offer?hired/offer*100:0;
+  document.getElementById('rec-kpis').innerHTML=
+    kpi(t('Applicants','المتقدمون'),n0(applied),t('Over the period','خلال الفترة'))+
+    kpi(t('Hires','التعيينات'),n0(hired),t('Over the period','خلال الفترة'))+
+    kpi(t('Applicants per hire','متقدم لكل تعيين'),hired?n0(applied/hired):'-',t('Lower is better','الأقل أفضل'))+
+    kpi(t('Offer acceptance','قبول العروض'),pct(acc),t('Hires divided by offers','التعيينات مقسومة على العروض'))+
+    kpi(t('Median days to hire','وسيط أيام التوظيف'),n0(days),t('Application to offer','من التقديم للعرض'));
+  var stages=[{l:t('Applied','تقديم'),v:applied},{l:t('Screened','فرز'),v:s('screened')},{l:t('Interview','مقابلة'),v:s('interview')},{l:t('Final','نهائي'),v:s('final')},{l:t('Offer','عرض'),v:offer},{l:t('Hired','تعيين'),v:hired}];
+  var fmt=recMode==='conv'?function(v){return applied?pct(v/applied*100):'0%';}:n0;
+  drawFunnel(document.getElementById('rec-funnel'),stages,{fmt:fmt});
+  var pts=[];for(var m=12-N;m<12;m++){
+    var g=list.filter(function(r){return r.m===m;});
+    var h=g.reduce(function(a,b){return a+b.hired;},0);
+    var dd=g.reduce(function(a,b){return a+b.days*b.hired;},0)/(h||1);
+    pts.push({l:MN[m],v:dd});
+  }
+  drawLine(document.getElementById('rec-line'),pts,{fmt:function(v){return n0(v)+' '+t('days','يوم');}});
+}
+recP.addEventListener('change',recRender);recS.addEventListener('change',recRender);
+recM.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;[].forEach.call(recM.children,function(x){x.classList.toggle('on',x===b);});recMode=b.getAttribute('data-v');recRender();});
+/* ================= DEMO 3: payroll ================= */
+var payM=document.getElementById('pay-month'),payD=document.getElementById('pay-dept'),payModeEl=document.getElementById('pay-mode');
+var payMode='count';
+DEPTS.forEach(function(d){var o=document.createElement('option');o.value=d.k;o.textContent=dn(d.k);payD.appendChild(o);});
+(function(){for(var m=11;m>=9;m--){var o=document.createElement('option');o.value=m;o.textContent=MN[m]+' 2026';payM.appendChild(o);}})();
+function payRender(){
+  var m=+payM.value,dep=payD.value;
+  function pick(mm){return HR.filter(function(r){return r.m===mm&&(dep==='all'||r.d===dep);});}
+  var cur=pick(m),prev=pick(m-1);
+  function s(list,f){return list.reduce(function(a,b){return a+b[f];},0);}
+  var hc=s(cur,'hc'),ot=s(cur,'ot'),late=s(cur,'late'),abs=s(cur,'absence'),unpaid=s(cur,'unpaid');
+  var pc=s(cur,'payroll'),pp=s(prev,'payroll');
+  var chg=pp?(pc-pp)/pp*100:0;if(Math.abs(chg)<0.05)chg=0;
+  document.getElementById('pay-kpis').innerHTML=
+    kpi(t('Overtime hours','ساعات الأوفر تايم'),n0(ot),t('This month','الشهر ده'))+
+    kpi(t('Late instances','مرات التأخير'),n0(late),t('This month','الشهر ده'))+
+    kpi(t('Absence days','أيام الغياب'),n0(abs),t('This month','الشهر ده'))+
+    kpi(t('Unpaid leave days','إجازات غير مدفوعة'),n0(unpaid),t('This month','الشهر ده'))+
+    kpi(t('Payroll change','تغير الرواتب'),(chg>=0?'+':'')+n1(chg)+'%',t('Against last month','مقارنة بالشهر اللي فات'));
+  var bars=DEPTS.map(function(d){
+    var r=HR.filter(function(x){return x.m===m&&x.d===d.k;})[0]||{ot:0,hc:1};
+    return {l:dn(d.k),v:payMode==='pct'?(r.hc?r.ot/r.hc*100:0):r.ot,k:d.k,dim:dep!=='all'&&dep!==d.k};
+  });
+  drawBars(document.getElementById('pay-bars'),bars,{fmt:payMode==='pct'?function(v){return n1(v)+' '+t('per person','لكل موظف');}:function(v){return n0(v)+' '+t('hours','ساعة');},onClick:function(k){payD.value=k;payRender();}});
+  var base=byMonth(rows(dep,0));
+  var first=base[0].payroll||1;
+  drawLine(document.getElementById('pay-line'),base.map(function(x){return {l:MN[x.m],v:x.payroll/first*100};}),{fmt:function(v){return n0(v);}});
+}
+payM.addEventListener('change',payRender);payD.addEventListener('change',payRender);
+payModeEl.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;[].forEach.call(payModeEl.children,function(x){x.classList.toggle('on',x===b);});payMode=b.getAttribute('data-v');payRender();});
+
+/* ================= DEMO 4: cleanup ================= */
+var CL=[
+ {id:1042,name:'A. Hassan',dB:'Sales',dA:'Sales',tB:'2023-04-12',tA:'2023-04-12',issue:'duplicate',st:'merged'},
+ {id:1042,name:'A. Hassan',dB:'Sales',dA:'Sales',tB:'12/04/2023',tA:'2023-04-12',issue:'duplicate',st:'merged'},
+ {id:1057,name:'M. Adel',dB:'Ops',dA:'Operations',tB:'12/04/2023',tA:'2023-04-12',issue:'date',st:'fixed'},
+ {id:1063,name:'S. Kamal',dB:'Operations',dA:'Operations',tB:'03/11/22',tA:'2022-11-03',issue:'date',st:'fixed'},
+ {id:1071,name:'N. Fouad',dB:'Operations Dept.',dA:'Operations',tB:'2024-02-19',tA:'2024-02-19',issue:'dept',st:'fixed'},
+ {id:1084,name:'H. Rashad',dB:' sales ',dA:'Sales',tB:'2021-07-05',tA:'2021-07-05',issue:'dept',st:'fixed'},
+ {id:1090,name:'T. Amin',dB:'TECH',dA:'Technology',tB:'2023-09-30',tA:'2023-09-30',issue:'dept',st:'fixed'},
+ {id:1102,name:'R. Salah',dB:'(blank)',dA:'(blank)',tB:'2024-05-11',tA:'2024-05-11',issue:'blank',st:'ask'},
+ {id:1118,name:'K. Mostafa',dB:'Finance',dA:'Finance',tB:'(blank)',tA:'(blank)',issue:'blank',st:'ask'},
+ {id:1124,name:'Y. Nabil',dB:'HR',dA:'HR',tB:'2024-13-02',tA:'2024-13-02',issue:'date',st:'ask'},
+ {id:1129,name:'L. Farid',dB:'Finance',dA:'Finance',tB:'2022-02-14',tA:'2022-02-14',issue:'duplicate',st:'merged'},
+ {id:1136,name:'D. Sami',dB:'المبيعات',dA:'Sales',tB:'2022-08-01',tA:'2022-08-01',issue:'dept',st:'fixed'}
+];
+var clI=document.getElementById('clean-issue'),clModeEl=document.getElementById('clean-mode');
+var clMode='before';
+function stText(st){
+  if(st==='merged')return t('Merged','اتدمج');
+  if(st==='fixed')return t('Standardised','اتوحّد');
+  return t('Needs your decision','محتاج قرارك');
+}
+function clRender(){
+  var iss=clI.value,list=CL.filter(function(r){return iss==='all'||r.issue===iss;});
+  var dup=list.filter(function(r){return r.issue==='duplicate';}).length;
+  var fix=list.filter(function(r){return r.st==='fixed';}).length;
+  var ask=list.filter(function(r){return r.st==='ask';}).length;
+  document.getElementById('clean-kpis').innerHTML=
+    kpi(t('Rows in this view','صفوف في العرض ده'),n0(list.length),t('Sample of a 1,240-row file','عينة من ملف ١٬٢٤٠ صف'))+
+    kpi(t('Duplicates removed','تكرارات اتشالت'),n0(dup),t('Same person, two rows','نفس الشخص في صفين'))+
+    kpi(t('Fields standardised','حقول اتوحّدت'),n0(fix),t('Dates, departments, spacing','تواريخ وأقسام ومسافات'))+
+    kpi(t('Needs your decision','محتاج قرارك'),n0(ask),t('I do not guess these','دي مش بتخمّنها'));
+  var cols=[t('Row','الصف'),t('Employee','الموظف'),t('Department','القسم'),t('Start date','تاريخ التعيين'),t('Issue','المشكلة'),t('Status','الحالة')];
+  var thead=document.querySelector('#clean-tbl thead'),tbody=document.querySelector('#clean-tbl tbody');
+  thead.innerHTML='<tr>'+cols.map(function(c){return '<th>'+c+'</th>';}).join('')+'</tr>';
+  var issueName={duplicate:t('Duplicate','تكرار'),date:t('Date format','صيغة تاريخ'),dept:t('Department spelling','كتابة القسم'),blank:t('Blank field','خانة فاضية')};
+  tbody.innerHTML=list.map(function(r){
+    var dep=clMode==='before'?r.dB:r.dA, dt=clMode==='before'?r.tB:r.tA;
+    var depCls=clMode==='after'&&r.dB!==r.dA?'chg':'';
+    var dtCls=clMode==='after'&&r.tB!==r.tA?'chg':'';
+    var stCls=r.st==='ask'?'bad':(clMode==='after'?'ok':'mut');
+    return '<tr'+(r.st==='ask'?' class="flag"':'')+'><td class="mut">'+r.id+'</td><td>'+r.name+'</td><td class="'+depCls+'">'+dep+'</td><td class="'+dtCls+'" dir="ltr">'+dt+'</td><td class="mut">'+issueName[r.issue]+'</td><td class="'+stCls+'">'+(clMode==='before'?t('Flagged','معلّم'):stText(r.st))+'</td></tr>';
+  }).join('');
+}
+clI.addEventListener('change',clRender);
+clModeEl.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;[].forEach.call(clModeEl.children,function(x){x.classList.toggle('on',x===b);});clMode=b.getAttribute('data-v');clRender();});
+
+/* ================= tabs, language, start ================= */
+var tabs=document.getElementById('tabs');
+function setTab(k){
+  [].forEach.call(tabs.children,function(b){b.classList.toggle('on',b.getAttribute('data-tab')===k);});
+  ['hr','rec','pay','clean'].forEach(function(x){document.getElementById('tab-'+x).classList.toggle('on',x===k);});
+  if(history.replaceState)history.replaceState(null,'','#'+k);
+}
+tabs.addEventListener('click',function(e){var b=e.target.closest('button');if(b)setTab(b.getAttribute('data-tab'));});
+var start=(location.hash||'#hr').replace('#','');
+if(['hr','rec','pay','clean'].indexOf(start)<0)start='hr';
+setTab(start);
+document.getElementById('langBtn').addEventListener('click',function(){
+  location.href=(AR?'demos.html':'demos-ar.html')+(location.hash||'#hr');
+});
+if(AR){[].forEach.call(document.querySelectorAll('a[data-site]'),function(a){a.setAttribute('href','ar.html');});}
+hrRender();recRender();payRender();clRender();
+})();
+</script>
+</body>
+</html>

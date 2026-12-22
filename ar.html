@@ -302,6 +302,10 @@ html[lang="ar"] .kpi u{letter-spacing:0;text-transform:none;font-size:.68rem}
 .app-grid{display:grid;grid-template-columns:1.45fr 1fr;gap:9px;margin-bottom:9px}
 .chart-card{background:#fff;border:1px solid #EFEBFB;border-radius:12px;padding:11px 12px}
 .chart-card h5{font-size:.68rem;font-weight:700;color:#4A4463;margin-bottom:9px;letter-spacing:.01em}
+.ui-kpi small{display:block;font-size:.52rem;color:#8B85A3;margin-top:2px;line-height:1.25}
+.barlist.tall{height:98px}
+.barlist .bcol .bv{font-size:.6rem;font-weight:800;color:#4A4463;white-space:nowrap}
+.barlist .bcol .bl{font-size:.54rem;color:#8B85A3;white-space:nowrap}
 .donut-wrap{display:flex;align-items:center;gap:10px}
 .donut-wrap svg{width:66px;height:66px;flex:none}
 .legend{font-size:.62rem;color:#6E6889;line-height:1.9}
@@ -629,7 +633,6 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
       <a href="#services"><span class="en">Services</span><span class="ar">الخدمات</span></a>
       <a href="#work"><span class="en">Samples</span><span class="ar">نماذج العمل</span></a>
       <a href="#demos"><span class="en">Demos</span><span class="ar">نماذج حية</span></a>
-      <a href="#projects"><span class="en">Projects</span><span class="ar">المشاريع</span></a>
       <a href="#how"><span class="en">How I work</span><span class="ar">طريقة العمل</span></a>
       <a class="nav-cta" href="#contact"><span class="en">Contact</span><span class="ar">تواصل</span></a>
     </nav>
@@ -687,7 +690,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
     </div>
 
     <div class="shot">
-      <span class="shot-badge"><span class="en">Sample · public data</span><span class="ar">نموذج · بيانات عامة</span></span>
+      <span class="shot-badge"><span class="en">Demo data · public IBM dataset</span><span class="ar">بيانات تجريبية · مجموعة IBM العامة</span></span>
       <div class="laptop">
         <div class="screen">
           <aside class="app-side">
@@ -713,43 +716,45 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
             <div class="kpis">
               <div class="kpi"><u><span class="en">Headcount</span><span class="ar">الموظفون</span></u><b>1,470</b><small><span class="en">1,470 records</span><span class="ar">١٬٤٧٠ سجلًا</span></small></div>
               <div class="kpi"><u><span class="en">Attrition</span><span class="ar">الدوران</span></u><b>16.1%</b><small><span class="en">237 leavers</span><span class="ar">٢٣٧ حالة خروج</span></small></div>
-              <div class="kpi"><u><span class="en">First year</span><span class="ar">السنة الأولى</span></u><b>34.9%</b><small><span class="en">under 1 year</span><span class="ar">أقل من سنة</span></small></div>
-              <div class="kpi"><u><span class="en">Overtime</span><span class="ar">العمل الإضافي</span></u><b>53.6%</b><small><span class="en">2.9× the rate</span><span class="ar">٢٫٩ ضعف المعدل</span></small></div>
+              <div class="kpi"><u><span class="en">First year</span><span class="ar">السنة الأولى</span></u><b>34.9%</b><small><span class="en">one year or less</span><span class="ar">سنة أو أقل</span></small></div>
+              <div class="kpi"><u><span class="en">Overtime leavers</span><span class="ar">خارجون بأوفر تايم</span></u><b>53.6%</b><small><span class="en">worked overtime</span><span class="ar">من إجمالي اللي مشيوا</span></small></div>
             </div>
             <div class="app-grid">
               <div class="chart-card">
-                <h5><span class="en">Attrition trend, 12 months</span><span class="ar">اتجاه الدوران، ١٢ شهرًا</span></h5>
-                <svg viewBox="0 0 320 96" width="100%" height="96" preserveAspectRatio="none" aria-hidden="true">
-                  <defs><linearGradient id="ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#6B4BFF" stop-opacity=".26"/><stop offset="100%" stop-color="#6B4BFF" stop-opacity="0"/></linearGradient></defs>
-                  <path d="M0,72 L29,66 L58,74 L87,55 L116,60 L145,44 L174,50 L203,34 L232,40 L261,26 L290,31 L320,18 L320,96 L0,96 Z" fill="url(#ag)"/>
-                  <path d="M0,72 L29,66 L58,74 L87,55 L116,60 L145,44 L174,50 L203,34 L232,40 L261,26 L290,31 L320,18" fill="none" stroke="#4A28D8" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
-                </svg>
+                <h5><span class="en">Attrition by tenure band</span><span class="ar">الدوران حسب سنوات الخدمة</span></h5>
+                <div class="barlist tall">
+                  <div class="bcol hi"><i style="height:100%"></i><span class="bv">34.9%</span><span class="bl"><span class="en">0–1y</span><span class="ar">٠–١</span></span></div>
+                  <div class="bcol"><i style="height:53%"></i><span class="bv">18.4%</span><span class="bl"><span class="en">2–3y</span><span class="ar">٢–٣</span></span></div>
+                  <div class="bcol"><i style="height:38%"></i><span class="bv">13.1%</span><span class="bl"><span class="en">4–5y</span><span class="ar">٤–٥</span></span></div>
+                  <div class="bcol"><i style="height:35%"></i><span class="bv">12.3%</span><span class="bl"><span class="en">6–10y</span><span class="ar">٦–١٠</span></span></div>
+                  <div class="bcol"><i style="height:23%"></i><span class="bv">8.1%</span><span class="bl"><span class="en">11y+</span><span class="ar">١١+</span></span></div>
+                </div>
               </div>
               <div class="chart-card">
-                <h5><span class="en">Headcount by region</span><span class="ar">الموظفون حسب المنطقة</span></h5>
+                <h5><span class="en">Headcount by department</span><span class="ar">الموظفون حسب القسم</span></h5>
                 <div class="donut-wrap">
                   <svg viewBox="0 0 42 42" aria-hidden="true">
                     <circle cx="21" cy="21" r="15.9" fill="none" stroke="#EFEBFB" stroke-width="7"/>
-                    <circle cx="21" cy="21" r="15.9" fill="none" stroke="#6B4BFF" stroke-width="7" stroke-dasharray="42 58" stroke-dashoffset="25" stroke-linecap="round"/>
-                    <circle cx="21" cy="21" r="15.9" fill="none" stroke="#4FD1A5" stroke-width="7" stroke-dasharray="26 74" stroke-dashoffset="-17" stroke-linecap="round"/>
-                    <circle cx="21" cy="21" r="15.9" fill="none" stroke="#FFB98A" stroke-width="7" stroke-dasharray="14 86" stroke-dashoffset="-43" stroke-linecap="round"/>
+                    <circle cx="21" cy="21" r="15.9" fill="none" stroke="#6B4BFF" stroke-width="7" stroke-dasharray="65.4 34.6" stroke-dashoffset="25"/>
+                    <circle cx="21" cy="21" r="15.9" fill="none" stroke="#4FD1A5" stroke-width="7" stroke-dasharray="30.3 69.7" stroke-dashoffset="-40.4"/>
+                    <circle cx="21" cy="21" r="15.9" fill="none" stroke="#FFB98A" stroke-width="7" stroke-dasharray="4.3 95.7" stroke-dashoffset="-70.7"/>
                   </svg>
                   <div class="legend">
-                    <div><i style="background:#6B4BFF"></i><span class="en">Egypt 42%</span><span class="ar">مصر ٤٢٪</span></div>
-                    <div><i style="background:#4FD1A5"></i><span class="en">Gulf 26%</span><span class="ar">الخليج ٢٦٪</span></div>
-                    <div><i style="background:#FFB98A"></i><span class="en">Remote 14%</span><span class="ar">عن بُعد ١٤٪</span></div>
+                    <div><i style="background:#6B4BFF"></i><span class="en">R&amp;D 65.4% · 961</span><span class="ar">البحث والتطوير ٦٥٫٤٪ · ٩٦١</span></div>
+                    <div><i style="background:#4FD1A5"></i><span class="en">Sales 30.3% · 446</span><span class="ar">المبيعات ٣٠٫٣٪ · ٤٤٦</span></div>
+                    <div><i style="background:#FFB98A"></i><span class="en">HR 4.3% · 63</span><span class="ar">الموارد البشرية ٤٫٣٪ · ٦٣</span></div>
                   </div>
                 </div>
               </div>
             </div>
             <div class="chart-card">
-              <h5><span class="en">Attrition by department</span><span class="ar">الدوران حسب القسم</span></h5>
-              <div class="barlist">
-                <div class="bcol hi"><i style="height:86%"></i><span class="en">Sales</span><span class="ar">المبيعات</span></div>
-                <div class="bcol"><i style="height:52%"></i><span class="en">R&amp;D</span><span class="ar">البحث</span></div>
-                <div class="bcol hi"><i style="height:79%"></i><span class="en">HR</span><span class="ar">الموارد</span></div>
-                <div class="bcol"><i style="height:38%"></i><span class="en">IT</span><span class="ar">تقنية</span></div>
-                <div class="bcol"><i style="height:44%"></i><span class="en">Fin.</span><span class="ar">المالية</span></div>
+              <h5><span class="en">Attrition by job role</span><span class="ar">الدوران حسب الوظيفة</span></h5>
+              <div class="barlist tall">
+                <div class="bcol hi"><i style="height:100%"></i><span class="bv">39.8%</span><span class="bl"><span class="en">Sales rep</span><span class="ar">مندوب مبيعات</span></span></div>
+                <div class="bcol"><i style="height:60%"></i><span class="bv">23.9%</span><span class="bl"><span class="en">Lab tech</span><span class="ar">فني مختبر</span></span></div>
+                <div class="bcol"><i style="height:58%"></i><span class="bv">23.1%</span><span class="bl"><span class="en">HR</span><span class="ar">موارد بشرية</span></span></div>
+                <div class="bcol"><i style="height:44%"></i><span class="bv">17.5%</span><span class="bl"><span class="en">Sales exec</span><span class="ar">تنفيذي مبيعات</span></span></div>
+                <div class="bcol"><i style="height:40%"></i><span class="bv">16.1%</span><span class="bl"><span class="en">Researcher</span><span class="ar">باحث علمي</span></span></div>
               </div>
             </div>
           </div>
@@ -857,7 +862,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
             <div class="ui-kpis">
               <div class="ui-kpi"><u><span class="en">Headcount</span><span class="ar">الموظفون</span></u><b>1,470</b></div>
               <div class="ui-kpi"><u><span class="en">Attrition</span><span class="ar">الدوران</span></u><b>16.1%</b></div>
-              <div class="ui-kpi"><u><span class="en">Overtime</span><span class="ar">إضافي</span></u><b>30.5%</b></div>
+              <div class="ui-kpi"><u><span class="en">Overtime attrition</span><span class="ar">دوران أصحاب الأوفر تايم</span></u><b>30.5%</b><small><span class="en">2.9× the rate of others</span><span class="ar">٢٫٩ ضعف غيرهم</span></small></div>
             </div>
             <div class="ui-bars">
               <i class="a" style="height:64%"></i><i style="height:38%"></i><i class="g" style="height:52%"></i><i style="height:44%"></i><i class="a" style="height:80%"></i><i style="height:30%"></i><i style="height:47%"></i><i style="height:35%"></i>
@@ -870,8 +875,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
         <div class="samp-body">
           <h3 class="en">What is attrition costing us, and who is leaving in their first year?</h3>
           <h3 class="ar">الدوران بيكلفنا كام، ومين بيمشي في أول سنة؟</h3>
-          <p class="en">Where people leave, how early, and which departments carry the cost. Built on IBM's public HR dataset of 1,470 employees. Open it below, or read the PDF.</p>
-          <p class="ar">مين بيمشي، وبعد قد إيه، وأنهي أقسام شايلة التكلفة. مبنية على مجموعة بيانات IBM العامة لـ ١٬٤٧٠ موظفًا. افتحها تحت، أو اقرأ ملف الـ PDF.</p>
+          <p class="en">Where people leave, how early, and which departments carry the cost. Built on the public IBM HR dataset of 1,470 employees: demo data, no real employees. Open it below, or read the PDF.</p>
+          <p class="ar">مين بيمشي، وبعد قد إيه، وأنهي أقسام شايلة التكلفة. مبنية على مجموعة بيانات IBM العامة لـ ١٬٤٧٠ موظفًا: بيانات تجريبية، مش موظفين حقيقيين. افتحها تحت، أو اقرأ ملف الـ PDF.</p>
           <div class="figs">
             <span>16.1% <span class="en">attrition</span><span class="ar">دوران</span></span>
             <span>34.9% <span class="en">first year</span><span class="ar">السنة الأولى</span></span>
@@ -961,66 +966,6 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
   </div>
 </section>
 
-<section id="projects" class="sec">
-  <div class="wrap">
-    <div class="sec-head">
-      <p class="kicker"><span class="en">Projects</span><span class="ar">المشاريع</span></p>
-      <h2 class="en">Two pieces of work. Both of them you can open right now.</h2>
-      <h2 class="ar">عملين، الاتنين تقدر تفتحهم دلوقتي.</h2>
-      <p class="en">Both dashboards open in the browser, as a live demo or as a PDF. No email, no form, nothing to ask for.</p>
-      <p class="ar">اللوحتان بتفتحوا في المتصفح، كنموذج حي أو PDF. من غير إيميل ومن غير فورم، مفيش حاجة تطلبها.</p>
-    </div>
-
-    <div class="prj-grid">
-      <article class="prj">
-        <div class="prj-thumb t-dash">
-          <div class="mini-ui">
-            <div class="mrow"><span class="en">Attrition &amp; retention</span><span class="ar">الدوران والاستبقاء</span><i>1,470</i></div>
-            <div class="mini-bars">
-              <i style="height:44%"></i><i class="a" style="height:72%"></i><i style="height:38%"></i><i class="a" style="height:88%"></i><i style="height:52%"></i><i style="height:34%"></i><i class="a" style="height:64%"></i><i style="height:46%"></i>
-            </div>
-          </div>
-        </div>
-        <div class="prj-body">
-          <span class="tag"><span class="en">Dashboard</span><span class="ar">لوحة</span></span>
-          <h3 class="en">Attrition and retention dashboard</h3>
-          <h3 class="ar">لوحة الدوران والاستبقاء</h3>
-          <p class="en">Where people leave, how early, and what it costs. One page built on the public IBM HR dataset of 1,470 employees, with a rebuild guide so your team can maintain it.</p>
-          <p class="ar">من يخرج ومتى وكم يكلف ذلك. صفحة واحدة مبنية على مجموعة بيانات IBM العامة لـ ١٬٤٧٠ موظفًا، مع دليل لإعادة بنائها ليحدّثها فريقك بنفسه.</p>
-          <div class="rowbtns">
-            <a class="btn primary small" data-demo="hr" href="demos.html#hr"><span class="en">Open the live demo</span><span class="ar">افتح النموذج الحي</span></a>
-            <a class="btn ghost small" href="pdf/attrition-retention.pdf" target="_blank" rel="noopener"><span class="en">Open the PDF</span><span class="ar">افتح ملف PDF</span></a>
-          </div>
-        </div>
-      </article>
-
-      <article class="prj">
-        <div class="prj-thumb t-dash">
-          <div class="mini-ui">
-            <div class="mrow"><span class="en">Recruitment funnel</span><span class="ar">قناة التوظيف</span><i>500</i></div>
-            <div class="mini-bars">
-              <i class="a" style="height:88%"></i><i style="height:62%"></i><i style="height:44%"></i><i style="height:32%"></i><i style="height:24%"></i><i style="height:18%"></i><i style="height:14%"></i><i style="height:10%"></i>
-            </div>
-          </div>
-        </div>
-        <div class="prj-body">
-          <span class="tag"><span class="en">Dashboard</span><span class="ar">لوحة</span></span>
-          <h3 class="en">Recruitment funnel and time to hire</h3>
-          <h3 class="ar">قناة التوظيف وزمن التوظيف</h3>
-          <p class="en">Conversion at every stage, by source and by role, and where candidates drop out. Built on a synthetic ATS export of 500 applicants.</p>
-          <p class="ar">التحويل في كل مرحلة، حسب المصدر والوظيفة، وأين يُفقد المرشحون. مبنية على تصدير اصطناعي لنظام توظيف فيه ٥٠٠ متقدم.</p>
-          <div class="rowbtns">
-            <a class="btn primary small" data-demo="rec" href="demos.html#rec"><span class="en">Open the live demo</span><span class="ar">افتح النموذج الحي</span></a>
-            <a class="btn ghost small" href="pdf/recruitment-funnel.pdf" target="_blank" rel="noopener"><span class="en">Open the PDF</span><span class="ar">افتح ملف PDF</span></a>
-          </div>
-        </div>
-      </article>
-
-
-    </div>
-  </div>
-</section>
-
 <section id="how" class="sec sec-tint">
   <div class="wrap">
     <div class="sec-head">
@@ -1064,11 +1009,13 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
         <p class="en">Most HR dashboards online come with invented numbers and invented clients. This page is the opposite of that.</p>
         <p class="ar">أغلب لوحات الموارد البشرية على الإنترنت بأرقام وعملاء مُختلقين. الصفحة دي عكس كده بالظبط.</p>
       </div>
-      <ul class="en"><li>No invented clients, no invented testimonials, no logos from companies I have not worked with.</li>
+      <ul class="en"><li>Your file does not stay with me: names and national ID numbers are removed before anything goes back to you, and I delete your file after delivery.</li>
+        <li>No invented clients, no invented testimonials, no logos from companies I have not worked with.</li>
         <li>No employer data, and I do not name my employer. Every sample is public or synthetic, and it says so on the page.</li>
         <li>If your file cannot support a measure, I tell you instead of producing a number that looks right.</li>
         <li>If a question needs a legal or payroll ruling, I point you to a specialist. I build the reporting, not the legal opinion.</li></ul>
-      <ul class="ar"><li>مفيش عملاء مُختلقين، ولا شهادات مُختلقة، ولا شعارات لشركات ما اشتغلتش معاها.</li>
+      <ul class="ar"><li>ملفك مش بيفضل معايا: الأسماء وأرقام البطاقة بتتشال قبل ما يرجعللك أي حاجة، وبمسح ملفك بعد التسليم.</li>
+        <li>مفيش عملاء مُختلقين، ولا شهادات مُختلقة، ولا شعارات لشركات ما اشتغلتش معاها.</li>
         <li>مفيش بيانات من جهة عملي، ومش بذكر اسم جهة عملي. كل نموذج بياناته عامة أو اصطناعية، ومكتوب كده عليه.</li>
         <li>لو بياناتك مش قادرة تدعم مؤشر، أقولك كده بدل ما أطلع رقم شكله صح.</li>
         <li>لو السؤال محتاج رأي قانوني أو حكم في الرواتب، أوجّهك لمختص. أنا ببني التقارير، مش الرأي القانوني.</li></ul>
